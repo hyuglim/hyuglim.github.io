@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeta Mac Clone - Training Edition</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #ffffff;
+        color: #222;
+        display: flex;
+        justify-content: center;
+        padding-top: 50px;
+        margin: 0;
+    }
+    #app {
+        width: 800px;
+    }
+    .screen {
+        display: none;
+        text-align: center;
+    }
+    .screen.active {
+        display: block;
+    }
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+    }
+    table {
+        margin: 0 auto 20px auto;
+        border-collapse: collapse;
+    }
+    td {
+        padding: 8px;
+        font-size: 1.1em;
+    }
+    input[type=number] {
+        width: 70px;
+        font-size: 1em;
+        padding: 4px;
+        text-align: center;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    .checkbox-label {
+        cursor: pointer;
+        user-select: none;
+    }
+    button.start-btn {
+        padding: 12px 35px;
+        font-size: 1.5em;
+        cursor: pointer;
+        background-color: #f5f5f5;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        transition: background 0.1s;
+        margin-top: 10px;
+    }
+    button.start-btn:hover {
+        background-color: #e0e0e0;
+    }
+    
+    /* Phase Buttons Styling */
+    .phases-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 30px;
+        padding: 15px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        border: 1px solid #eee;
+    }
+    .phases-container h3 {
+        width: 100%;
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 1.2em;
+        color: #444;
+    }
+    .phase-btn {
+        padding: 8px 12px;
+        font-size: 0.95em;
+        cursor: pointer;
+        background-color: #fff;
+        border: 1px solid #bbb;
+        border-radius: 6px;
+        transition: all 0.1s;
+    }
+    .phase-btn:hover {
+        background-color: #eef;
+        border-color: #88c;
+    }
+    .phase-btn.active-phase {
+        background-color: #d0e3ff;
+        border-color: #4a90e2;
+        font-weight: bold;
+    }
+
+    #game-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.8em;
+        margin-bottom: 50px;
+        font-weight: bold;
+    }
+    
+    /* Problem Display (Default Horizontal) */
+    #problem-display {
+        font-size: 6em;
+        margin: 0 auto 30px auto;
+        min-height: 1.2em;
+        text-align: center;
+        font-family: 'Courier New', Courier, monospace;
+    }
+    
+    /* Problem Display (Vertical Pixel-Perfect Mode) */
+    #problem-display.vertical-mode {
+        font-size: 4em; 
+        width: 250px; 
+        margin-bottom: 10px;
+        padding: 10px 15px; 
+        border: 2px solid transparent; 
+        box-sizing: border-box;
+        text-align: right;
+    }
+    
+    .vertical-math {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+    .vertical-bottom-row {
+        display: flex;
+        justify-content: space-between; 
+        border-bottom: 6px solid #222;
+        padding-bottom: 5px;
+        margin-bottom: 0;
+    }
+
+    /* Input Field */
+    #answer-input {
+        font-size: 4em;
+        width: 250px;
+        border: 2px solid #aaa;
+        border-radius: 8px;
+        padding: 10px 15px; 
+        box-sizing: border-box;
+        font-family: 'Courier New', Courier, monospace; 
+        margin: 0 auto;
+        display: block;
+    }
+    #answer-input:focus {
+        outline: none;
+        border-color: #333;
+    }
+    
+    /* Text alignment classes for input field */
+    #answer-input.vertical-right-align {
+        text-align: right;
+    }
+    #answer-input.horizontal-left-align {
+        text-align: left;
+    }
+
+    .settings-row {
+        margin: 20px 0;
+        font-size: 1.1em;
+    }
+    .highlight-setting {
+        background-color: #e8f4f8;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #bce8f1;
+        display: inline-block;
+    }
+    .visual-setting {
+        background-color: #fcf8e3;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #faebcc;
+        display: inline-block;
+    }
+</style>
+</head>
+<body>
+
+<div id="app">
+    <!-- Settings Screen -->
+    <div id="screen-settings" class="screen active">
+        <h1>Arithmetic Game</h1>
+        
+        <!-- Phases Quick Select -->
+        <div class="phases-container">
+            <h3>Quick Select: Training Progression</h3>
+            <button type="button" class="phase-btn" id="btn-phase-1" onclick="setPhase(1)">Phase 1: Mechanics</button>
+            <button type="button" class="phase-btn" id="btn-phase-2" onclick="setPhase(2)">Phase 2: Working Memory</button>
+            <button type="button" class="phase-btn" id="btn-phase-3" onclick="setPhase(3)">Phase 3: Rote Recall</button>
+            <button type="button" class="phase-btn" id="btn-phase-4" onclick="setPhase(4)">Phase 4: 19x19 Mastery</button>
+            <button type="button" class="phase-btn active-phase" id="btn-phase-5" onclick="setPhase(5)">Phase 5: Standard Run</button>
+        </div>
+
+        <table>
+            <tr>
+                <td><label class="checkbox-label"><input type="checkbox" id="op-add" checked onchange="clearPhaseHighlight()"> Addition</label></td>
+                <td><input type="number" id="add-min1" value="2"> to <input type="number" id="add-max1" value="100"></td>
+                <td>+</td>
+                <td><input type="number" id="add-min2" value="2"> to <input type="number" id="add-max2" value="100"></td>
+            </tr>
+            <tr>
+                <td><label class="checkbox-label"><input type="checkbox" id="op-sub" checked onchange="clearPhaseHighlight()"> Subtraction</label></td>
+                <td><input type="number" id="sub-min1" value="2"> to <input type="number" id="sub-max1" value="100"></td>
+                <td>-</td>
+                <td><input type="number" id="sub-min2" value="2"> to <input type="number" id="sub-max2" value="100"></td>
+            </tr>
+            <tr>
+                <td><label class="checkbox-label"><input type="checkbox" id="op-mul" checked onchange="clearPhaseHighlight()"> Multiplication</label></td>
+                <td><input type="number" id="mul-min1" value="2"> to <input type="number" id="mul-max1" value="12"></td>
+                <td>&times;</td>
+                <td><input type="number" id="mul-min2" value="2"> to <input type="number" id="mul-max2" value="100"></td>
+            </tr>
+            <tr>
+                <td><label class="checkbox-label"><input type="checkbox" id="op-div" checked onchange="clearPhaseHighlight()"> Division</label></td>
+                <td><input type="number" id="div-min1" value="2"> to <input type="number" id="div-max1" value="100"></td>
+                <td>&divide;</td>
+                <td><input type="number" id="div-min2" value="2"> to <input type="number" id="div-max2" value="12"></td>
+            </tr>
+        </table>
+
+        <!-- Visual Settings -->
+        <div class="settings-row visual-setting">
+            <label class="checkbox-label">
+                <input type="checkbox" id="setting-vertical">
+                <strong>Show problems vertically</strong> (Pixel-perfect digit alignment)
+            </label>
+        </div>
+
+        <br>
+
+        <!-- Carry-over setting -->
+        <div class="settings-row highlight-setting">
+            <label class="checkbox-label">
+                <input type="checkbox" id="setting-carry" checked onchange="clearPhaseHighlight()">
+                <strong>Force</strong> carry-over / borrowing in Add & Sub <br>
+                <span style="font-size: 0.85em; color: #555;">(If unchecked, strictly gives problems WITHOUT carry-over/borrowing)</span>
+            </label>
+        </div>
+        
+        <div class="settings-row">
+            Duration: <input type="number" id="setting-time" value="120" style="width: 80px;"> seconds
+        </div>
+
+        <button class="start-btn" onclick="startGame()">Start</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="screen-game" class="screen">
+        <div id="game-header">
+            <div>Score: <span id="score-display">0</span></div>
+            <div>Time: <span id="time-display">120</span></div>
+        </div>
+        <div id="problem-display">2 + 2</div>
+        <input type="text" id="answer-input" autocomplete="off" autofocus>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="screen-result" class="screen">
+        <h1>Time's Up!</h1>
+        <div style="font-size: 2.5em; margin-bottom: 40px;">
+            Your score: <strong id="final-score">0</strong>
+        </div>
+        <button class="start-btn" onclick="showSettings()">Play Again</button>
+    </div>
+</div>
+
+<script>
+    let score = 0;
+    let timeLeft = 0;
+    let timerInterval = null;
+    let currentAnswer = null;
+    let currentOp = ''; 
+
+    // --- Phases Logic ---
+    function clearPhaseHighlight() {
+        document.querySelectorAll('.phase-btn').forEach(btn => btn.classList.remove('active-phase'));
+    }
+
+    function setPhase(phaseNum) {
+        clearPhaseHighlight();
+        const activeBtn = document.getElementById(`btn-phase-${phaseNum}`);
+        if (activeBtn) {
+            activeBtn.classList.add('active-phase');
+        }
+
+        document.getElementById('op-add').checked = false;
+        document.getElementById('op-sub').checked = false;
+        document.getElementById('op-mul').checked = false;
+        document.getElementById('op-div').checked = false;
+        document.getElementById('setting-carry').checked = false;
+
+        document.getElementById('mul-min1').value = 2;
+        document.getElementById('mul-max1').value = 12;
+        document.getElementById('mul-min2').value = 2;
+        document.getElementById('mul-max2').value = 100;
+        
+        document.getElementById('div-min1').value = 2;
+        document.getElementById('div-max1').value = 100;
+        document.getElementById('div-min2').value = 2;
+        document.getElementById('div-max2').value = 12;
+
+        if (phaseNum === 1) { 
+            document.getElementById('op-add').checked = true;
+            document.getElementById('op-sub').checked = true;
+        } 
+        else if (phaseNum === 2) { 
+            document.getElementById('op-add').checked = true;
+            document.getElementById('op-sub').checked = true;
+            document.getElementById('setting-carry').checked = true;
+        } 
+        else if (phaseNum === 3) { 
+            document.getElementById('op-mul').checked = true;
+            document.getElementById('op-div').checked = true;
+        } 
+        else if (phaseNum === 4) { 
+            document.getElementById('op-mul').checked = true;
+            document.getElementById('op-div').checked = true;
+            document.getElementById('mul-max1').value = 19;
+            document.getElementById('mul-max2').value = 19;
+            document.getElementById('div-max1').value = 19;
+            document.getElementById('div-max2').value = 19;
+        }
+        else if (phaseNum === 5) { 
+            document.getElementById('op-add').checked = true;
+            document.getElementById('op-sub').checked = true;
+            document.getElementById('op-mul').checked = true;
+            document.getElementById('op-div').checked = true;
+            document.getElementById('setting-carry').checked = true;
+        }
+    }
+
+    // --- Game Logic ---
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function showSettings() {
+        showScreen('screen-settings');
+    }
+
+    function rand(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function hasCarry(a, b) {
+        let tempA = a, tempB = b;
+        while (tempA > 0 || tempB > 0) {
+            if ((tempA % 10) + (tempB % 10) >= 10) return true;
+            tempA = Math.floor(tempA / 10);
+            tempB = Math.floor(tempB / 10);
+        }
+        return false;
+    }
+
+    function hasBorrow(a, b) {
+        let tempA = a, tempB = b;
+        while (tempA > 0 || tempB > 0) {
+            if ((tempA % 10) < (tempB % 10)) return true;
+            tempA = Math.floor(tempA / 10);
+            tempB = Math.floor(tempB / 10);
+        }
+        return false;
+    }
+
+    function getVal(id) {
+        return parseInt(document.getElementById(id).value, 10);
+    }
+
+    function isChecked(id) {
+        return document.getElementById(id).checked;
+    }
+
+    function generateProblem() {
+        const ops = [];
+        if (isChecked('op-add')) ops.push('add');
+        if (isChecked('op-sub')) ops.push('sub');
+        if (isChecked('op-mul')) ops.push('mul');
+        if (isChecked('op-div')) ops.push('div');
+
+        if (ops.length === 0) {
+            alert("Please select at least one operation!");
+            return null;
+        }
+
+        currentOp = ops[Math.floor(Math.random() * ops.length)];
+        const requireCarry = isChecked('setting-carry');
+        const isVertical = isChecked('setting-vertical');
+
+        let problem = { text: '', answer: 0 };
+        let topNum, bottomNum, opSymbol;
+
+        if (currentOp === 'add') {
+            opSymbol = '+';
+            let m1 = getVal('add-min1'), m2 = getVal('add-max1');
+            let m3 = getVal('add-min2'), m4 = getVal('add-max2');
+            let attempts = 0;
+            do {
+                topNum = rand(m1, m2);
+                bottomNum = rand(m3, m4);
+                attempts++;
+                if (attempts > 500) break;
+            } while (requireCarry ? !hasCarry(topNum, bottomNum) : hasCarry(topNum, bottomNum));
+            
+            problem.answer = topNum + bottomNum;
+        } 
+        else if (currentOp === 'sub') {
+            opSymbol = '-';
+            let m1 = getVal('sub-min1'), m2 = getVal('sub-max1');
+            let m3 = getVal('sub-min2'), m4 = getVal('sub-max2');
+            let attempts = 0;
+            do {
+                topNum = rand(m1, m2);
+                bottomNum = rand(m3, m4);
+                attempts++;
+                if (attempts > 500) {
+                    if (topNum < bottomNum) topNum = bottomNum; 
+                    break;
+                }
+            } while (topNum < bottomNum || (requireCarry ? !hasBorrow(topNum, bottomNum) : hasBorrow(topNum, bottomNum))); 
+            
+            problem.answer = topNum - bottomNum;
+        }
+        else if (currentOp === 'mul') {
+            opSymbol = '&times;';
+            topNum = rand(getVal('mul-min1'), getVal('mul-max1'));
+            bottomNum = rand(getVal('mul-min2'), getVal('mul-max2'));
+            problem.answer = topNum * bottomNum;
+        }
+        else if (currentOp === 'div') {
+            opSymbol = '&divide;';
+            let quotient = rand(getVal('div-min1'), getVal('div-max1'));
+            bottomNum = rand(getVal('div-min2'), getVal('div-max2'));
+            topNum = quotient * bottomNum; 
+            problem.answer = quotient;
+        }
+
+        const inputField = document.getElementById('answer-input');
+        const problemDisplay = document.getElementById('problem-display');
+
+        // Left-to-right alignment for both multiplication and division
+        if (currentOp === 'div' || currentOp === 'mul') {
+            inputField.classList.remove('vertical-right-align');
+            inputField.classList.add('horizontal-left-align');
+        } else {
+            inputField.classList.remove('horizontal-left-align');
+            if (isVertical) {
+                inputField.classList.add('vertical-right-align');
+            } else {
+                inputField.classList.remove('vertical-right-align');
+            }
+        }
+
+        if (isVertical) {
+            problemDisplay.classList.add('vertical-mode');
+            problem.text = `
+                <div class="vertical-math">
+                    <div>${topNum}</div>
+                    <div class="vertical-bottom-row">
+                        <span>${opSymbol}</span>
+                        <span>${bottomNum}</span>
+                    </div>
+                </div>
+            `;
+        } else {
+            problemDisplay.classList.remove('vertical-mode');
+            problem.text = `${topNum} ${opSymbol} ${bottomNum}`;
+        }
+
+        return problem;
+    }
+
+    function startGame() {
+        if (!isChecked('op-add') && !isChecked('op-sub') && !isChecked('op-mul') && !isChecked('op-div')) {
+            alert("Please select at least one operation.");
+            return;
+        }
+
+        score = 0;
+        timeLeft = getVal('setting-time');
+        document.getElementById('score-display').innerText = score;
+        document.getElementById('time-display').innerText = timeLeft;
+        
+        showScreen('screen-game');
+        const input = document.getElementById('answer-input');
+        input.value = '';
+        input.focus();
+
+        nextProblem();
+
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById('time-display').innerText = timeLeft;
+            if (timeLeft <= 0) {
+                endGame();
+            }
+        }, 1000);
+    }
+
+    function nextProblem() {
+        const prob = generateProblem();
+        if (!prob) {
+            endGame();
+            return;
+        }
+        currentAnswer = prob.answer;
+        document.getElementById('problem-display').innerHTML = prob.text;
+        document.getElementById('answer-input').value = '';
+        
+        const input = document.getElementById('answer-input');
+        input.setSelectionRange(0, 0);
+    }
+
+    function endGame() {
+        clearInterval(timerInterval);
+        document.getElementById('final-score').innerText = score;
+        showScreen('screen-result');
+    }
+
+    const answerInput = document.getElementById('answer-input');
+    
+    answerInput.addEventListener('keydown', (e) => {
+        const isDigit = /^[0-9]$/.test(e.key);
+        
+        if (isDigit || e.key === 'Backspace' || e.key === 'Enter') {
+            e.preventDefault();
+        } else {
+            return; 
+        }
+
+        let val = answerInput.value;
+
+        if (currentOp === 'div' || currentOp === 'mul') {
+            // Left-to-Right typing behavior for Division and Multiplication
+            if (isDigit) {
+                val = val + e.key;
+            } else if (e.key === 'Backspace') {
+                val = val.slice(0, -1);
+            }
+            
+            answerInput.value = val;
+            answerInput.setSelectionRange(val.length, val.length);
+            
+        } else {
+            // Right-to-Left typing behavior for Addition and Subtraction
+            if (isDigit) {
+                val = e.key + val;
+            } else if (e.key === 'Backspace') {
+                val = val.slice(1);
+            }
+            
+            answerInput.value = val;
+            answerInput.setSelectionRange(0, 0);
+        }
+        
+        checkAnswer();
+    });
+
+    answerInput.addEventListener('click', (e) => {
+        if (currentOp === 'div' || currentOp === 'mul') {
+            let len = answerInput.value.length;
+            answerInput.setSelectionRange(len, len);
+        } else {
+            answerInput.setSelectionRange(0, 0);
+        }
+    });
+
+    answerInput.addEventListener('paste', (e) => {
+        e.preventDefault();
+    });
+
+    function checkAnswer() {
+        const inputVal = parseInt(answerInput.value, 10);
+        if (inputVal === currentAnswer) {
+            score++;
+            document.getElementById('score-display').innerText = score;
+            nextProblem();
+        }
+    }
+</script>
+</body>
+</html>
