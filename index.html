@@ -5,591 +5,2287 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zeta Mac Clone - Training Edition</title>
 <style>
-    body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        background-color: #ffffff;
-        color: #222;
-        display: flex;
-        justify-content: center;
-        padding-top: 50px;
-        margin: 0;
-    }
-    #app {
-        width: 800px;
-    }
-    .screen {
-        display: none;
-        text-align: center;
-    }
-    .screen.active {
-        display: block;
-    }
-    h1 {
-        font-size: 2.5em;
-        margin-bottom: 20px;
-    }
-    table {
-        margin: 0 auto 20px auto;
-        border-collapse: collapse;
-    }
-    td {
-        padding: 8px;
-        font-size: 1.1em;
-    }
-    input[type=number] {
-        width: 70px;
-        font-size: 1em;
-        padding: 4px;
-        text-align: center;
-        border: 1px solid #ccc;
-        border-radius: 4px;
-    }
-    .checkbox-label {
-        cursor: pointer;
-        user-select: none;
-    }
-    button.start-btn {
-        padding: 12px 35px;
-        font-size: 1.5em;
-        cursor: pointer;
-        background-color: #f5f5f5;
-        border: 1px solid #ccc;
-        border-radius: 8px;
-        transition: background 0.1s;
-        margin-top: 10px;
-    }
-    button.start-btn:hover {
-        background-color: #e0e0e0;
-    }
-    
-    /* Phase Buttons Styling */
-    .phases-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-        margin-bottom: 30px;
-        padding: 15px;
-        background-color: #f9f9f9;
-        border-radius: 8px;
-        border: 1px solid #eee;
-    }
-    .phases-container h3 {
-        width: 100%;
-        margin-top: 0;
-        margin-bottom: 15px;
-        font-size: 1.2em;
-        color: #444;
-    }
-    .phase-btn {
-        padding: 8px 12px;
-        font-size: 0.95em;
-        cursor: pointer;
-        background-color: #fff;
-        border: 1px solid #bbb;
-        border-radius: 6px;
-        transition: all 0.1s;
-    }
-    .phase-btn:hover {
-        background-color: #eef;
-        border-color: #88c;
-    }
-    .phase-btn.active-phase {
-        background-color: #d0e3ff;
-        border-color: #4a90e2;
-        font-weight: bold;
-    }
+  :root {
+    --bg: #ffffff;
+    --text: #222222;
+    --muted: #666666;
+    --panel: #f9f9f9;
+    --border: #dcdcdc;
+    --accent: #2b6cb0;
+    --accent-bg: #dcebff;
+    --accent-border: #4a90e2;
+    --green: #1e7e34;
+    --green-bg: #e6f6ea;
+    --warn-bg: #fcf8e3;
+    --warn-border: #e6d59a;
+    --info-bg: #e8f4f8;
+    --info-border: #bce8f1;
+    --danger: #b02a37;
+    --danger-bg: #fdecef;
+  }
 
-    #game-header {
-        display: flex;
-        justify-content: space-between;
-        font-size: 1.8em;
-        margin-bottom: 50px;
-        font-weight: bold;
-    }
-    
-    /* Problem Display (Default Horizontal) */
-    #problem-display {
-        font-size: 6em;
-        margin: 0 auto 30px auto;
-        min-height: 1.2em;
-        text-align: center;
-        font-family: 'Courier New', Courier, monospace;
-    }
-    
-    /* Problem Display (Vertical Pixel-Perfect Mode) */
-    #problem-display.vertical-mode {
-        font-size: 4em; 
-        width: 250px; 
-        margin-bottom: 10px;
-        padding: 10px 15px; 
-        border: 2px solid transparent; 
-        box-sizing: border-box;
-        text-align: right;
-    }
-    
-    .vertical-math {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-    }
-    .vertical-bottom-row {
-        display: flex;
-        justify-content: space-between; 
-        border-bottom: 6px solid #222;
-        padding-bottom: 5px;
-        margin-bottom: 0;
-    }
+  * {
+    box-sizing: border-box;
+  }
 
-    /* Input Field */
-    #answer-input {
-        font-size: 4em;
-        width: 250px;
-        border: 2px solid #aaa;
-        border-radius: 8px;
-        padding: 10px 15px; 
-        box-sizing: border-box;
-        font-family: 'Courier New', Courier, monospace; 
-        margin: 0 auto;
-        display: block;
-    }
-    #answer-input:focus {
-        outline: none;
-        border-color: #333;
-    }
-    
-    /* Text alignment classes for input field */
-    #answer-input.vertical-right-align {
-        text-align: right;
-    }
-    #answer-input.horizontal-left-align {
-        text-align: left;
-    }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 28px 16px 60px;
+    margin: 0;
+  }
 
-    .settings-row {
-        margin: 20px 0;
-        font-size: 1.1em;
+  #app {
+    width: 100%;
+    max-width: 920px;
+  }
+
+  .screen {
+    display: none;
+    text-align: center;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  h1 {
+    font-size: 2.3em;
+    margin: 0 0 18px 0;
+  }
+
+  h2 {
+    font-size: 1.5em;
+    margin: 0 0 12px 0;
+  }
+
+  h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.1em;
+    color: #333;
+  }
+
+  /* Phases Panel */
+  .phases-container {
+    margin-bottom: 22px;
+    padding: 14px 16px 16px;
+    background-color: var(--panel);
+    border-radius: 10px;
+    border: 1px solid #e6e6e6;
+    text-align: left;
+  }
+
+  .phases-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .phases-header h3 {
+    margin: 0;
+  }
+
+  .phases-subtitle {
+    font-size: 0.85em;
+    color: var(--muted);
+  }
+
+  .stage-group {
+    margin-top: 10px;
+  }
+
+  .stage-label {
+    font-size: 0.82em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #555;
+    margin-bottom: 6px;
+  }
+
+  .stage-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  @media (max-width: 780px) {
+    .stage-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .highlight-setting {
-        background-color: #e8f4f8;
-        padding: 12px;
-        border-radius: 8px;
-        border: 1px solid #bce8f1;
-        display: inline-block;
+  }
+
+  .phase-btn {
+    padding: 8px 8px;
+    font-size: 0.84em;
+    line-height: 1.25;
+    cursor: pointer;
+    background-color: #fff;
+    border: 1px solid #c6c6c6;
+    border-radius: 7px;
+    transition: background 0.1s, border-color 0.1s;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text);
+  }
+
+  .phase-btn:hover {
+    background-color: #f0f5ff;
+    border-color: #88aadd;
+  }
+
+  .phase-btn.active-phase {
+    background-color: var(--accent-bg);
+    border-color: var(--accent-border);
+    font-weight: 600;
+  }
+
+  .phase-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .phase-num {
+    font-weight: 700;
+    font-size: 0.9em;
+    color: #1f4f85;
+  }
+
+  .phase-pb {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--green);
+    background: var(--green-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .phase-name {
+    font-size: 0.9em;
+    color: #333;
+  }
+
+  /* Settings Table */
+  .config-card {
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+
+  table.ops-table {
+    margin: 0 auto 14px auto;
+    border-collapse: collapse;
+  }
+
+  table.ops-table td {
+    padding: 7px 8px;
+    font-size: 1.02em;
+    text-align: left;
+  }
+
+  table.ops-table td.op-symbol {
+    text-align: center;
+    font-weight: bold;
+    padding: 7px 10px;
+  }
+
+  input[type=number],
+  select {
+    font-size: 0.98em;
+    padding: 4px 6px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--text);
+  }
+
+  input[type=number] {
+    width: 68px;
+  }
+
+  .checkbox-label {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .settings-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .pill-box {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.96em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .visual-setting {
+    background-color: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+  }
+
+  .highlight-setting {
+    background-color: var(--info-bg);
+    border: 1px solid var(--info-border);
+  }
+
+  .weak-setting {
+    background-color: #f4f1fa;
+    border: 1px solid #d8cff0;
+  }
+
+  .duration-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 8px;
+    font-size: 1.02em;
+  }
+
+  .preset-btn {
+    padding: 6px 12px;
+    font-size: 0.92em;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .preset-btn:hover {
+    background: #eef4ff;
+    border-color: #88aadd;
+  }
+
+  .preset-btn.active-preset {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    font-weight: 600;
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  button.start-btn {
+    padding: 12px 34px;
+    font-size: 1.35em;
+    cursor: pointer;
+    background-color: var(--accent);
+    color: #fff;
+    border: 1px solid #20528a;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.1s;
+  }
+
+  button.start-btn:hover {
+    background-color: #215794;
+  }
+
+  button.secondary-btn {
+    padding: 10px 16px;
+    font-size: 0.96em;
+    cursor: pointer;
+    background-color: #f5f5f5;
+    border: 1px solid #c4c4c4;
+    border-radius: 7px;
+    color: var(--text);
+  }
+
+  button.secondary-btn:hover:not(:disabled) {
+    background-color: #e9e9e9;
+  }
+
+  button.secondary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  button.danger-btn {
+    padding: 8px 14px;
+    font-size: 0.9em;
+    cursor: pointer;
+    background-color: var(--danger-bg);
+    border: 1px solid #e6b3ba;
+    border-radius: 6px;
+    color: var(--danger);
+  }
+
+  button.danger-btn:hover {
+    background-color: #f9d7dd;
+  }
+
+  .backup-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid #e6e6e6;
+    border-radius: 10px;
+    font-size: 0.9em;
+  }
+
+  .backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .backup-status {
+    color: var(--muted);
+    font-size: 0.9em;
+  }
+
+  /* Weak Spots Drawer */
+  #weak-spots-panel {
+    display: none;
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: #faf9fd;
+    border: 1px solid #ddd6f2;
+    border-radius: 10px;
+    text-align: left;
+  }
+
+  #weak-spots-panel.open {
+    display: block;
+  }
+
+  .weak-list {
+    max-height: 240px;
+    overflow-y: auto;
+    border: 1px solid #e5e0f4;
+    border-radius: 6px;
+    background: #fff;
+    margin-top: 10px;
+  }
+
+  .weak-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #f0ecf8;
+    font-size: 0.92em;
+  }
+
+  .weak-row:last-child {
+    border-bottom: none;
+  }
+
+  .weak-fact {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.05em;
+  }
+
+  .weak-meta {
+    color: var(--muted);
+    font-size: 0.88em;
+    margin-left: auto;
+  }
+
+  .weak-remove {
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px 7px;
+    color: #555;
+  }
+
+  .weak-remove:hover {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-color: #e6b3ba;
+  }
+
+  /* Cumulative Op Stats Preview */
+  .stats-summary {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 10px;
+    font-size: 0.9em;
+    text-align: left;
+  }
+
+  .stats-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .stats-mini-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .visual-setting {
-        background-color: #fcf8e3;
-        padding: 12px;
-        border-radius: 8px;
-        border: 1px solid #faebcc;
-        display: inline-block;
-    }
+  }
+
+  .stats-mini-card {
+    background: var(--panel);
+    border: 1px solid #ebebeb;
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  /* Game Screen */
+  #screen-game {
+    position: relative;
+    min-height: 430px;
+    padding-top: 6px;
+  }
+
+  #game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 1.4em;
+    margin-bottom: 18px;
+    font-weight: 700;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ececec;
+  }
+
+  #game-mode-label {
+    font-size: 0.72em;
+    font-weight: 600;
+    color: #444;
+    background: #f2f2f2;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .game-controls button {
+    padding: 6px 14px;
+    font-size: 0.9em;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fafafa;
+    cursor: pointer;
+    color: #333;
+  }
+
+  .game-controls button:hover {
+    background: #eee;
+  }
+
+  #problem-area {
+    padding-top: 10px;
+  }
+
+  #problem-area.hidden-paused {
+    visibility: hidden;
+  }
+
+  /* Problem Display (Horizontal Default) */
+  #problem-display {
+    font-size: 5.5em;
+    margin: 0 auto 28px auto;
+    min-height: 1.25em;
+    text-align: center;
+    font-family: 'Courier New', Courier, monospace;
+    line-height: 1.1;
+  }
+
+  /* Problem Display (Vertical Pixel-Perfect Mode) */
+  #problem-display.vertical-mode {
+    font-size: 4em;
+    width: 320px;
+    margin: 0 auto 10px auto;
+    padding: 10px 16px;
+    border: 2px solid transparent;
+    text-align: right;
+  }
+
+  .vertical-math {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .vertical-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 6px solid #222;
+    padding-bottom: 4px;
+  }
+
+  /* Answer Input */
+  #answer-input {
+    font-size: 4em;
+    width: 320px;
+    border: 2px solid #aaa;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0 auto;
+    display: block;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  #answer-input:focus {
+    outline: none;
+    border-color: #222;
+  }
+
+  #answer-input.vertical-right-align {
+    text-align: right;
+  }
+
+  #answer-input.horizontal-left-align {
+    text-align: left;
+  }
+
+  .typing-hint {
+    margin-top: 14px;
+    font-size: 0.88em;
+    color: var(--muted);
+  }
+
+  /* Pause Overlay */
+  #pause-overlay {
+    display: none;
+    position: absolute;
+    inset: 90px 0 0 0;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    z-index: 10;
+    padding: 24px;
+  }
+
+  #pause-overlay.visible {
+    display: flex;
+  }
+
+  #pause-reason {
+    font-size: 1.6em;
+    font-weight: 700;
+  }
+
+  /* Result Screen */
+  .result-hero {
+    margin: 10px 0 22px;
+  }
+
+  .result-score {
+    font-size: 2.8em;
+    font-weight: 700;
+    margin: 8px 0;
+  }
+
+  .pb-banner {
+    display: inline-block;
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid #a7dfba;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.95em;
+    margin-bottom: 6px;
+  }
+
+  table.analytics-table {
+    width: 100%;
+    max-width: 680px;
+    margin: 14px auto 20px;
+    border-collapse: collapse;
+    font-size: 0.96em;
+  }
+
+  table.analytics-table th,
+  table.analytics-table td {
+    border: 1px solid #e2e2e2;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  table.analytics-table th {
+    background: var(--panel);
+    font-weight: 600;
+  }
+
+  .result-notes {
+    max-width: 680px;
+    margin: 0 auto 20px;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 0.94em;
+  }
+
+  .kbd {
+    font-family: 'Courier New', Courier, monospace;
+    background: #eee;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.9em;
+  }
 </style>
 </head>
 <body>
 
 <div id="app">
-    <!-- Settings Screen -->
-    <div id="screen-settings" class="screen active">
-        <h1>Arithmetic Game</h1>
-        
-        <!-- Phases Quick Select -->
-        <div class="phases-container">
-            <h3>Quick Select: Training Progression</h3>
-            <button type="button" class="phase-btn" id="btn-phase-1" onclick="setPhase(1)">Phase 1: Mechanics</button>
-            <button type="button" class="phase-btn" id="btn-phase-2" onclick="setPhase(2)">Phase 2: Working Memory</button>
-            <button type="button" class="phase-btn" id="btn-phase-3" onclick="setPhase(3)">Phase 3: Rote Recall</button>
-            <button type="button" class="phase-btn" id="btn-phase-4" onclick="setPhase(4)">Phase 4: 19x19 Mastery</button>
-            <button type="button" class="phase-btn active-phase" id="btn-phase-5" onclick="setPhase(5)">Phase 5: Standard Run</button>
-        </div>
+  <!-- SETTINGS SCREEN -->
+  <div id="screen-settings" class="screen active">
+    <h1>Arithmetic Game</h1>
 
-        <table>
-            <tr>
-                <td><label class="checkbox-label"><input type="checkbox" id="op-add" checked onchange="clearPhaseHighlight()"> Addition</label></td>
-                <td><input type="number" id="add-min1" value="2"> to <input type="number" id="add-max1" value="100"></td>
-                <td>+</td>
-                <td><input type="number" id="add-min2" value="2"> to <input type="number" id="add-max2" value="100"></td>
-            </tr>
-            <tr>
-                <td><label class="checkbox-label"><input type="checkbox" id="op-sub" checked onchange="clearPhaseHighlight()"> Subtraction</label></td>
-                <td><input type="number" id="sub-min1" value="2"> to <input type="number" id="sub-max1" value="100"></td>
-                <td>-</td>
-                <td><input type="number" id="sub-min2" value="2"> to <input type="number" id="sub-max2" value="100"></td>
-            </tr>
-            <tr>
-                <td><label class="checkbox-label"><input type="checkbox" id="op-mul" checked onchange="clearPhaseHighlight()"> Multiplication</label></td>
-                <td><input type="number" id="mul-min1" value="2"> to <input type="number" id="mul-max1" value="12"></td>
-                <td>&times;</td>
-                <td><input type="number" id="mul-min2" value="2"> to <input type="number" id="mul-max2" value="100"></td>
-            </tr>
-            <tr>
-                <td><label class="checkbox-label"><input type="checkbox" id="op-div" checked onchange="clearPhaseHighlight()"> Division</label></td>
-                <td><input type="number" id="div-min1" value="2"> to <input type="number" id="div-max1" value="100"></td>
-                <td>&divide;</td>
-                <td><input type="number" id="div-min2" value="2"> to <input type="number" id="div-max2" value="12"></td>
-            </tr>
-        </table>
-
-        <!-- Visual Settings -->
-        <div class="settings-row visual-setting">
-            <label class="checkbox-label">
-                <input type="checkbox" id="setting-vertical">
-                <strong>Show problems vertically</strong> (Pixel-perfect digit alignment)
-            </label>
-        </div>
-
-        <br>
-
-        <!-- Carry-over setting -->
-        <div class="settings-row highlight-setting">
-            <label class="checkbox-label">
-                <input type="checkbox" id="setting-carry" checked onchange="clearPhaseHighlight()">
-                <strong>Force</strong> carry-over / borrowing in Add & Sub <br>
-                <span style="font-size: 0.85em; color: #555;">(If unchecked, strictly gives problems WITHOUT carry-over/borrowing)</span>
-            </label>
-        </div>
-        
-        <div class="settings-row">
-            Duration: <input type="number" id="setting-time" value="120" style="width: 80px;"> seconds
-        </div>
-
-        <button class="start-btn" onclick="startGame()">Start</button>
+    <!-- 20-Phase Quick Select -->
+    <div class="phases-container">
+      <div class="phases-header">
+        <h3>Quick Select: 20-Phase Training Progression</h3>
+        <span class="phases-subtitle" id="pb-mode-subtitle">PB badges for 120s runs</span>
+      </div>
+      <div id="phases-mount"></div>
     </div>
 
-    <!-- Game Screen -->
-    <div id="screen-game" class="screen">
-        <div id="game-header">
-            <div>Score: <span id="score-display">0</span></div>
-            <div>Time: <span id="time-display">120</span></div>
+    <!-- Custom Ranges & Toggles -->
+    <div class="config-card">
+      <table class="ops-table">
+        <tr>
+          <td><label class="checkbox-label"><input type="checkbox" id="op-add" checked> Addition</label></td>
+          <td><input type="number" id="add-min1" value="2"> to <input type="number" id="add-max1" value="100"></td>
+          <td class="op-symbol">+</td>
+          <td><input type="number" id="add-min2" value="2"> to <input type="number" id="add-max2" value="100"></td>
+        </tr>
+        <tr>
+          <td><label class="checkbox-label"><input type="checkbox" id="op-sub" checked> Subtraction</label></td>
+          <td><input type="number" id="sub-min1" value="2"> to <input type="number" id="sub-max1" value="100"></td>
+          <td class="op-symbol">&minus;</td>
+          <td><input type="number" id="sub-min2" value="2"> to <input type="number" id="sub-max2" value="100"></td>
+        </tr>
+        <tr>
+          <td><label class="checkbox-label"><input type="checkbox" id="op-mul" checked> Multiplication</label></td>
+          <td><input type="number" id="mul-min1" value="2"> to <input type="number" id="mul-max1" value="12"></td>
+          <td class="op-symbol">&times;</td>
+          <td><input type="number" id="mul-min2" value="2"> to <input type="number" id="mul-max2" value="100"></td>
+        </tr>
+        <tr>
+          <td><label class="checkbox-label"><input type="checkbox" id="op-div" checked> Division</label></td>
+          <td><input type="number" id="div-min1" value="2"> to <input type="number" id="div-max1" value="100"></td>
+          <td class="op-symbol">&divide;</td>
+          <td><input type="number" id="div-min2" value="2"> to <input type="number" id="div-max2" value="12"></td>
+        </tr>
+      </table>
+
+      <div class="settings-grid">
+        <div class="pill-box visual-setting">
+          <label class="checkbox-label">
+            <input type="checkbox" id="setting-vertical">
+            <strong>Vertical alignment</strong> (pixel-perfect digits)
+          </label>
         </div>
-        <div id="problem-display">2 + 2</div>
-        <input type="text" id="answer-input" autocomplete="off" autofocus>
+
+        <div class="pill-box highlight-setting">
+          <label for="setting-carry-mode"><strong>Add/Sub Carry:</strong></label>
+          <select id="setting-carry-mode">
+            <option value="any">Mixed (Standard)</option>
+            <option value="force">Force carry / borrow</option>
+            <option value="none">No carry / borrow</option>
+          </select>
+        </div>
+
+        <div class="pill-box weak-setting">
+          <label for="setting-weak-threshold"><strong>Weak Spot &ge;</strong></label>
+          <input type="number" id="setting-weak-threshold" value="4.0" step="0.5" min="0" max="60" style="width: 62px;">
+          <span>sec</span>
+        </div>
+      </div>
+
+      <!-- Duration Presets & Untimed Rep Mode -->
+      <div class="duration-row">
+        <span><strong>Mode:</strong></span>
+        <button type="button" class="preset-btn" data-duration="30">30s</button>
+        <button type="button" class="preset-btn" data-duration="60">60s</button>
+        <button type="button" class="preset-btn" data-duration="120">120s</button>
+        <button type="button" class="preset-btn" data-duration="300">300s</button>
+        <button type="button" class="preset-btn" data-duration="untimed">Untimed (Reps)</button>
+
+        <span id="time-input-wrap" style="margin-left: 8px;">
+          <input type="number" id="setting-time" value="120" min="5" max="3600" style="width: 74px;"> sec
+        </span>
+        <span id="rep-target-wrap" style="display: none; margin-left: 8px;">
+          Target: <input type="number" id="setting-target-reps" value="25" min="1" max="500" style="width: 70px;"> reps
+        </span>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="start-btn" id="btn-start">Start</button>
+        <button type="button" class="secondary-btn" id="btn-drill-weak">Drill Weak Spots (0)</button>
+        <button type="button" class="secondary-btn" id="btn-toggle-weak-panel">Manage Weak Spots</button>
+      </div>
     </div>
 
-    <!-- Result Screen -->
-    <div id="screen-result" class="screen">
-        <h1>Time's Up!</h1>
-        <div style="font-size: 2.5em; margin-bottom: 40px;">
-            Your score: <strong id="final-score">0</strong>
-        </div>
-        <button class="start-btn" onclick="showSettings()">Play Again</button>
+    <!-- Collapsible Weak Spots Bank -->
+    <div id="weak-spots-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <h3 style="margin: 0;">Weak Spots Bank (<span id="weak-panel-count">0</span>)</h3>
+        <button type="button" class="danger-btn" id="btn-clear-weak">Clear All Weak Spots</button>
+      </div>
+      <div style="font-size: 0.86em; color: #555; margin-top: 4px;">
+        Facts slower than your Weak Spot threshold are saved automatically (set threshold to 0 to disable auto-capture).
+        In a Weak Spots drill, solve a fact faster than the threshold twice in a row to graduate it.
+      </div>
+      <div class="weak-list" id="weak-spots-list"></div>
     </div>
+
+    <!-- All-Time Analytics Preview -->
+    <div class="stats-summary">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <strong>All-Time Speed Summary</strong>
+        <span id="all-time-runs" style="color: #666; font-size: 0.9em;">0 runs completed</span>
+      </div>
+      <div class="stats-mini-grid" id="all-time-op-grid"></div>
+    </div>
+
+    <!-- Export / Import / Reset -->
+    <div class="backup-bar">
+      <span class="backup-status" id="backup-status">
+        Saves automatically in browser storage (progress, weak spots &amp; settings).
+      </span>
+      <div class="backup-actions">
+        <button type="button" class="secondary-btn" id="btn-export">Export JSON</button>
+        <button type="button" class="secondary-btn" id="btn-import">Import JSON</button>
+        <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;">
+        <button type="button" class="danger-btn" id="btn-reset-progress">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <div id="game-header">
+      <div>Score: <span id="score-display">0</span></div>
+      <div id="game-mode-label">Phase 18</div>
+      <div><span id="time-label">Time</span>: <span id="time-display">120</span></div>
+    </div>
+
+    <div class="game-controls">
+      <button type="button" id="btn-pause">Pause (<span class="kbd">P</span>)</button>
+      <button type="button" id="btn-quit">Settings (<span class="kbd">Esc</span>)</button>
+    </div>
+
+    <div id="problem-area">
+      <div id="problem-display">2 + 2</div>
+      <input type="text" id="answer-input" inputmode="numeric" autocomplete="off" spellcheck="false">
+      <div class="typing-hint" id="typing-hint"></div>
+    </div>
+
+    <div id="pause-overlay">
+      <div id="pause-reason">Paused</div>
+      <div style="color: #555; font-size: 0.95em;">
+        Timer and per-problem reaction timing are frozen.
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 6px;">
+        <button type="button" class="start-btn" id="btn-resume" style="font-size: 1.1em; padding: 10px 26px;">
+          Resume (<span class="kbd" style="color: #222;">P</span>)
+        </button>
+        <button type="button" class="secondary-btn" id="btn-pause-quit">
+          Back to Settings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="screen-result" class="screen">
+    <h1 id="result-title">Time's Up!</h1>
+    <div class="result-hero">
+      <div id="pb-badge-wrap"></div>
+      <div id="result-mode-subtitle" style="color: #555; font-size: 1.05em;"></div>
+      <div class="result-score" id="final-score">0</div>
+      <div id="final-subline" style="color: #555; font-size: 1.05em;"></div>
+    </div>
+
+    <table class="analytics-table">
+      <thead>
+        <tr>
+          <th>Operation</th>
+          <th>Solved</th>
+          <th>Run Avg</th>
+          <th>Fastest</th>
+          <th>Slowest</th>
+          <th>All-Time Avg</th>
+        </tr>
+      </thead>
+      <tbody id="result-op-tbody"></tbody>
+    </table>
+
+    <div class="result-notes" id="result-weak-summary"></div>
+
+    <div class="action-row">
+      <button type="button" class="start-btn" id="btn-play-again">Play Again (<span class="kbd" style="color: #222; font-size: 0.7em;">R</span>)</button>
+      <button type="button" class="secondary-btn" id="btn-result-drill-weak">Drill Weak Spots</button>
+      <button type="button" class="secondary-btn" id="btn-back-settings">Settings</button>
+    </div>
+  </div>
 </div>
 
 <script>
-    let score = 0;
-    let timeLeft = 0;
-    let timerInterval = null;
-    let currentAnswer = null;
-    let currentOp = ''; 
+(() => {
+  'use strict';
 
-    // --- Phases Logic ---
-    function clearPhaseHighlight() {
-        document.querySelectorAll('.phase-btn').forEach(btn => btn.classList.remove('active-phase'));
+  const STORAGE_KEYS = {
+    settings: 'zetamac_settings_v1',
+    progress: 'zetamac_training_progress_v1',
+    weakSpots: 'zetamac_weak_spots_v1'
+  };
+
+  const OP_META = {
+    add: { label: 'Addition', symbol: '+', rtl: true },
+    sub: { label: 'Subtraction', symbol: '\u2212', rtl: true },
+    mul: { label: 'Multiplication', symbol: '\u00D7', rtl: false },
+    div: { label: 'Division', symbol: '\u00F7', rtl: false }
+  };
+
+  const OP_KEYS = ['add', 'sub', 'mul', 'div'];
+  const DURATION_PRESETS = [30, 60, 120, 300];
+  const GRADUATE_STREAK = 2;
+
+  // Edit any phase definition here to customize your 20-phase curriculum.
+  // Division ranges: [min1, max1] = quotient, [min2, max2] = divisor.
+  const PHASES = [
+    // Stage 1: Addition & Subtraction
+    {
+      id: 1, stage: 'Stage 1: Add & Sub Progression', name: 'Add/Sub No Carry (2\u201320)',
+      ops: ['add', 'sub'], carryMode: 'none',
+      ranges: { add: [2, 20, 2, 20], sub: [2, 20, 2, 20] }
+    },
+    {
+      id: 2, stage: 'Stage 1: Add & Sub Progression', name: 'Add/Sub No Carry (2\u2013100)',
+      ops: ['add', 'sub'], carryMode: 'none',
+      ranges: { add: [2, 100, 2, 100], sub: [2, 100, 2, 100] }
+    },
+    {
+      id: 3, stage: 'Stage 1: Add & Sub Progression', name: 'Add Carry Only (2\u201350)',
+      ops: ['add'], carryMode: 'force',
+      ranges: { add: [2, 50, 2, 50] }
+    },
+    {
+      id: 4, stage: 'Stage 1: Add & Sub Progression', name: 'Sub Borrow Only (2\u2013100)',
+      ops: ['sub'], carryMode: 'force',
+      ranges: { sub: [2, 100, 2, 100] }
+    },
+    {
+      id: 5, stage: 'Stage 1: Add & Sub Progression', name: 'Add/Sub Carry/Borrow (2\u2013100)',
+      ops: ['add', 'sub'], carryMode: 'force',
+      ranges: { add: [2, 100, 2, 100], sub: [2, 100, 2, 100] }
+    },
+
+    // Stage 2: Core Multiplication & Division
+    {
+      id: 6, stage: 'Stage 2: Core Mul & Div', name: 'Mul Tables (2\u20139)',
+      ops: ['mul'], carryMode: 'any',
+      ranges: { mul: [2, 9, 2, 9] }
+    },
+    {
+      id: 7, stage: 'Stage 2: Core Mul & Div', name: 'Mul Core (2\u201312)',
+      ops: ['mul'], carryMode: 'any',
+      ranges: { mul: [2, 12, 2, 12] }
+    },
+    {
+      id: 8, stage: 'Stage 2: Core Mul & Div', name: 'Div Core (2\u201312)',
+      ops: ['div'], carryMode: 'any',
+      ranges: { div: [2, 12, 2, 12] }
+    },
+    {
+      id: 9, stage: 'Stage 2: Core Mul & Div', name: 'Mul/Div Core (2\u201312)',
+      ops: ['mul', 'div'], carryMode: 'any',
+      ranges: { mul: [2, 12, 2, 12], div: [2, 12, 2, 12] }
+    },
+    {
+      id: 10, stage: 'Stage 2: Core Mul & Div', name: 'Mul/Div Std (2\u201312 \u00D7 2\u2013100)',
+      ops: ['mul', 'div'], carryMode: 'any',
+      ranges: { mul: [2, 12, 2, 100], div: [2, 100, 2, 12] }
+    },
+
+    // Stage 3: Teens & 19x19 Mastery
+    {
+      id: 11, stage: 'Stage 3: 19\u00D719 Mastery', name: 'Mul 15\u00D715 (2\u201315)',
+      ops: ['mul'], carryMode: 'any',
+      ranges: { mul: [2, 15, 2, 15] }
+    },
+    {
+      id: 12, stage: 'Stage 3: 19\u00D719 Mastery', name: 'Div 15\u00D715 (2\u201315)',
+      ops: ['div'], carryMode: 'any',
+      ranges: { div: [2, 15, 2, 15] }
+    },
+    {
+      id: 13, stage: 'Stage 3: 19\u00D719 Mastery', name: 'Mul 19\u00D719 (2\u201319)',
+      ops: ['mul'], carryMode: 'any',
+      ranges: { mul: [2, 19, 2, 19] }
+    },
+    {
+      id: 14, stage: 'Stage 3: 19\u00D719 Mastery', name: 'Div 19\u00D719 (2\u201319)',
+      ops: ['div'], carryMode: 'any',
+      ranges: { div: [2, 19, 2, 19] }
+    },
+    {
+      id: 15, stage: 'Stage 3: 19\u00D719 Mastery', name: 'Mul/Div 19\u00D719',
+      ops: ['mul', 'div'], carryMode: 'any',
+      ranges: { mul: [2, 19, 2, 19], div: [2, 19, 2, 19] }
+    },
+
+    // Stage 4: Integration & Standard Zetamac
+    {
+      id: 16, stage: 'Stage 4: Integration & Speed', name: 'Mixed No Carry + Core',
+      ops: ['add', 'sub', 'mul', 'div'], carryMode: 'none',
+      ranges: { add: [2, 100, 2, 100], sub: [2, 100, 2, 100], mul: [2, 12, 2, 12], div: [2, 12, 2, 12] }
+    },
+    {
+      id: 17, stage: 'Stage 4: Integration & Speed', name: 'Mixed Carry + Core (2\u201312)',
+      ops: ['add', 'sub', 'mul', 'div'], carryMode: 'force',
+      ranges: { add: [2, 100, 2, 100], sub: [2, 100, 2, 100], mul: [2, 12, 2, 12], div: [2, 12, 2, 12] }
+    },
+    {
+      id: 18, stage: 'Stage 4: Integration & Speed', name: 'Standard Run (All Ops)',
+      ops: ['add', 'sub', 'mul', 'div'], carryMode: 'any',
+      ranges: { add: [2, 100, 2, 100], sub: [2, 100, 2, 100], mul: [2, 12, 2, 100], div: [2, 100, 2, 12] }
+    },
+    {
+      id: 19, stage: 'Stage 4: Integration & Speed', name: 'Standard Forced Carry',
+      ops: ['add', 'sub', 'mul', 'div'], carryMode: 'force',
+      ranges: { add: [2, 100, 2, 100], sub: [2, 100, 2, 100], mul: [2, 12, 2, 100], div: [2, 100, 2, 12] }
+    },
+    {
+      id: 20, stage: 'Stage 4: Integration & Speed', name: 'Boss (19\u00D719 + 2\u2013100)',
+      ops: ['add', 'sub', 'mul', 'div'], carryMode: 'any',
+      ranges: { add: [2, 100, 2, 100], sub: [2, 100, 2, 100], mul: [2, 19, 2, 100], div: [2, 100, 2, 19] }
+    }
+  ];
+
+  // --- Defaults & Normalization ---
+  function defaultSettings() {
+    return {
+      activePhase: 18,
+      durationSec: 120,
+      isUntimed: false,
+      targetReps: 25,
+      verticalMode: false,
+      carryMode: 'any',
+      weakSpotThresholdSec: 4.0,
+      ops: {
+        add: { enabled: true, min1: 2, max1: 100, min2: 2, max2: 100 },
+        sub: { enabled: true, min1: 2, max1: 100, min2: 2, max2: 100 },
+        mul: { enabled: true, min1: 2, max1: 12, min2: 2, max2: 100 },
+        div: { enabled: true, min1: 2, max1: 100, min2: 2, max2: 12 }
+      }
+    };
+  }
+
+  function defaultProgress() {
+    return {
+      bestByPhaseDuration: {},
+      bestUntimedByPhase: {},
+      opStats: {
+        add: { count: 0, totalMs: 0 },
+        sub: { count: 0, totalMs: 0 },
+        mul: { count: 0, totalMs: 0 },
+        div: { count: 0, totalMs: 0 }
+      },
+      totalRuns: 0,
+      history: []
+    };
+  }
+
+  function defaultWeakSpots() {
+    return { items: {} };
+  }
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore storage quota or restricted-mode errors gracefully.
+    }
+  }
+
+  function toFiniteInt(val, fallback, minVal) {
+    const n = parseInt(val, 10);
+    if (!Number.isFinite(n)) return fallback;
+    return minVal !== undefined ? Math.max(minVal, n) : n;
+  }
+
+  function normalizeSettings(raw) {
+    const base = defaultSettings();
+    if (!raw || typeof raw !== 'object') return base;
+
+    const validPhase =
+      typeof raw.activePhase === 'number' &&
+      raw.activePhase >= 1 &&
+      raw.activePhase <= PHASES.length;
+    base.activePhase = validPhase ? raw.activePhase : (raw.activePhase === null ? null : base.activePhase);
+    base.durationSec = toFiniteInt(raw.durationSec, base.durationSec, 5);
+    base.isUntimed = Boolean(raw.isUntimed);
+    base.targetReps = toFiniteInt(raw.targetReps, base.targetReps, 1);
+    base.verticalMode = Boolean(raw.verticalMode);
+
+    if (raw.carryMode === 'any' || raw.carryMode === 'force' || raw.carryMode === 'none') {
+      base.carryMode = raw.carryMode;
+    } else if (typeof raw.forceCarry === 'boolean') {
+      base.carryMode = raw.forceCarry ? 'force' : 'none';
     }
 
-    function setPhase(phaseNum) {
-        clearPhaseHighlight();
-        const activeBtn = document.getElementById(`btn-phase-${phaseNum}`);
-        if (activeBtn) {
-            activeBtn.classList.add('active-phase');
-        }
-
-        document.getElementById('op-add').checked = false;
-        document.getElementById('op-sub').checked = false;
-        document.getElementById('op-mul').checked = false;
-        document.getElementById('op-div').checked = false;
-        document.getElementById('setting-carry').checked = false;
-
-        document.getElementById('mul-min1').value = 2;
-        document.getElementById('mul-max1').value = 12;
-        document.getElementById('mul-min2').value = 2;
-        document.getElementById('mul-max2').value = 100;
-        
-        document.getElementById('div-min1').value = 2;
-        document.getElementById('div-max1').value = 100;
-        document.getElementById('div-min2').value = 2;
-        document.getElementById('div-max2').value = 12;
-
-        if (phaseNum === 1) { 
-            document.getElementById('op-add').checked = true;
-            document.getElementById('op-sub').checked = true;
-        } 
-        else if (phaseNum === 2) { 
-            document.getElementById('op-add').checked = true;
-            document.getElementById('op-sub').checked = true;
-            document.getElementById('setting-carry').checked = true;
-        } 
-        else if (phaseNum === 3) { 
-            document.getElementById('op-mul').checked = true;
-            document.getElementById('op-div').checked = true;
-        } 
-        else if (phaseNum === 4) { 
-            document.getElementById('op-mul').checked = true;
-            document.getElementById('op-div').checked = true;
-            document.getElementById('mul-max1').value = 19;
-            document.getElementById('mul-max2').value = 19;
-            document.getElementById('div-max1').value = 19;
-            document.getElementById('div-max2').value = 19;
-        }
-        else if (phaseNum === 5) { 
-            document.getElementById('op-add').checked = true;
-            document.getElementById('op-sub').checked = true;
-            document.getElementById('op-mul').checked = true;
-            document.getElementById('op-div').checked = true;
-            document.getElementById('setting-carry').checked = true;
-        }
+    const thresh = parseFloat(raw.weakSpotThresholdSec);
+    if (Number.isFinite(thresh) && thresh >= 0 && thresh <= 60) {
+      base.weakSpotThresholdSec = thresh;
     }
 
-    // --- Game Logic ---
-    function showScreen(id) {
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
+    if (raw.ops && typeof raw.ops === 'object') {
+      OP_KEYS.forEach((op) => {
+        const src = raw.ops[op];
+        if (!src || typeof src !== 'object') return;
+        base.ops[op].enabled = Boolean(src.enabled);
+        base.ops[op].min1 = toFiniteInt(src.min1, base.ops[op].min1);
+        base.ops[op].max1 = toFiniteInt(src.max1, base.ops[op].max1);
+        base.ops[op].min2 = toFiniteInt(src.min2, base.ops[op].min2);
+        base.ops[op].max2 = toFiniteInt(src.max2, base.ops[op].max2);
+      });
     }
+    return base;
+  }
 
-    function showSettings() {
-        showScreen('screen-settings');
+  function normalizeProgress(raw) {
+    const base = defaultProgress();
+    if (!raw || typeof raw !== 'object') return base;
+    if (raw.bestByPhaseDuration && typeof raw.bestByPhaseDuration === 'object') {
+      base.bestByPhaseDuration = raw.bestByPhaseDuration;
     }
-
-    function rand(min, max) {
-        return Math.floor(Math.random() * (max - min + 1)) + min;
+    if (raw.bestUntimedByPhase && typeof raw.bestUntimedByPhase === 'object') {
+      base.bestUntimedByPhase = raw.bestUntimedByPhase;
     }
-
-    function hasCarry(a, b) {
-        let tempA = a, tempB = b;
-        while (tempA > 0 || tempB > 0) {
-            if ((tempA % 10) + (tempB % 10) >= 10) return true;
-            tempA = Math.floor(tempA / 10);
-            tempB = Math.floor(tempB / 10);
+    if (raw.opStats && typeof raw.opStats === 'object') {
+      OP_KEYS.forEach((op) => {
+        const s = raw.opStats[op];
+        if (s && typeof s === 'object') {
+          base.opStats[op] = {
+            count: Math.max(0, toFiniteInt(s.count, 0, 0)),
+            totalMs: Math.max(0, Number(s.totalMs) || 0)
+          };
         }
-        return false;
+      });
+    }
+    base.totalRuns = Math.max(0, toFiniteInt(raw.totalRuns, 0, 0));
+    base.history = Array.isArray(raw.history) ? raw.history.slice(-100) : [];
+    return base;
+  }
+
+  function normalizeWeakSpots(raw) {
+    const base = defaultWeakSpots();
+    if (!raw || typeof raw !== 'object' || !raw.items || typeof raw.items !== 'object') {
+      return base;
+    }
+    Object.keys(raw.items).forEach((k) => {
+      const it = raw.items[k];
+      if (!it || typeof it !== 'object' || !OP_META[it.op]) return;
+      const a = toFiniteInt(it.a, NaN);
+      const b = toFiniteInt(it.b, NaN);
+      const answer = toFiniteInt(it.answer, NaN);
+      if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(answer)) return;
+      base.items[k] = {
+        op: it.op,
+        a,
+        b,
+        answer,
+        hits: Math.max(1, toFiniteInt(it.hits, 1, 1)),
+        totalMs: Math.max(0, Number(it.totalMs) || 0),
+        maxMs: Math.max(0, Number(it.maxMs) || 0),
+        cleanStreak: Math.max(0, toFiniteInt(it.cleanStreak, 0, 0)),
+        lastSeen: Number(it.lastSeen) || Date.now()
+      };
+    });
+    return base;
+  }
+
+  // --- State ---
+  let settings = normalizeSettings(loadJson(STORAGE_KEYS.settings, null));
+  let progress = normalizeProgress(loadJson(STORAGE_KEYS.progress, null));
+  let weakSpots = normalizeWeakSpots(loadJson(STORAGE_KEYS.weakSpots, null));
+
+  let activeScreen = 'settings';
+  let runMode = 'normal'; // 'normal' | 'weakSpots'
+  let lastRunMode = 'normal';
+  let runPhaseId = null;
+  let isRunUntimed = false;
+  let runDurationMs = 120000;
+  let runRemainingMs = 120000;
+  let runTargetReps = 25;
+  let elapsedRunMs = 0;
+
+  let score = 0;
+  let currentProblem = null;
+  let lastProblemKey = '';
+  let timerInterval = null;
+  let lastTickMs = 0;
+  let problemStartTime = 0;
+  let problemActiveElapsedMs = 0;
+  let isPaused = false;
+  let gameEnded = false;
+
+  let runOpStats = {};
+  let runWeakAdded = 0;
+  let runWeakUpdated = 0;
+  let runGraduated = [];
+
+  // --- DOM Helpers ---
+  const $ = (id) => document.getElementById(id);
+
+  function getNowMs() {
+    return (typeof performance !== 'undefined' && typeof performance.now === 'function')
+      ? performance.now()
+      : Date.now();
+  }
+
+  function formatSec(ms) {
+    return (ms / 1000).toFixed(2) + 's';
+  }
+
+  function formatElapsed(ms) {
+    const totalSec = ms / 1000;
+    if (totalSec < 60) return totalSec.toFixed(1) + 's';
+    const mins = Math.floor(totalSec / 60);
+    const secs = (totalSec % 60).toFixed(1).padStart(4, '0');
+    return `${mins}:${secs}`;
+  }
+
+  function showScreen(name) {
+    activeScreen = name;
+    document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+    $('screen-' + name).classList.add('active');
+  }
+
+  // --- Math Helpers ---
+  function randInt(min, max) {
+    const lo = Math.min(min, max);
+    const hi = Math.max(min, max);
+    return Math.floor(Math.random() * (hi - lo + 1)) + lo;
+  }
+
+  function hasCarry(a, b) {
+    let x = Math.abs(a);
+    let y = Math.abs(b);
+    while (x > 0 || y > 0) {
+      if ((x % 10) + (y % 10) >= 10) return true;
+      x = Math.floor(x / 10);
+      y = Math.floor(y / 10);
+    }
+    return false;
+  }
+
+  function hasBorrow(a, b) {
+    let x = Math.abs(a);
+    let y = Math.abs(b);
+    while (x > 0 || y > 0) {
+      if ((x % 10) < (y % 10)) return true;
+      x = Math.floor(x / 10);
+      y = Math.floor(y / 10);
+    }
+    return false;
+  }
+
+  // --- UI Sync ---
+  function applySettingsToInputs() {
+    OP_KEYS.forEach((op) => {
+      const cfg = settings.ops[op];
+      $('op-' + op).checked = cfg.enabled;
+      $(op + '-min1').value = cfg.min1;
+      $(op + '-max1').value = cfg.max1;
+      $(op + '-min2').value = cfg.min2;
+      $(op + '-max2').value = cfg.max2;
+    });
+    $('setting-vertical').checked = settings.verticalMode;
+    $('setting-carry-mode').value = settings.carryMode;
+    $('setting-weak-threshold').value = settings.weakSpotThresholdSec;
+    $('setting-time').value = settings.durationSec;
+    $('setting-target-reps').value = settings.targetReps;
+    syncDurationPresets();
+  }
+
+  function readInputsIntoSettings() {
+    OP_KEYS.forEach((op) => {
+      settings.ops[op] = {
+        enabled: $('op-' + op).checked,
+        min1: toFiniteInt($(op + '-min1').value, 2),
+        max1: toFiniteInt($(op + '-max1').value, 100),
+        min2: toFiniteInt($(op + '-min2').value, 2),
+        max2: toFiniteInt($(op + '-max2').value, 12)
+      };
+    });
+    settings.verticalMode = $('setting-vertical').checked;
+    settings.carryMode = $('setting-carry-mode').value;
+    const rawThresh = parseFloat($('setting-weak-threshold').value);
+    settings.weakSpotThresholdSec = (Number.isFinite(rawThresh) && rawThresh >= 0) ? Math.min(60, rawThresh) : 4.0;
+    settings.durationSec = toFiniteInt($('setting-time').value, 120, 5);
+    settings.targetReps = toFiniteInt($('setting-target-reps').value, 25, 1);
+    saveJson(STORAGE_KEYS.settings, settings);
+  }
+
+  function syncDurationPresets() {
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      const d = btn.getAttribute('data-duration');
+      if (settings.isUntimed) {
+        btn.classList.toggle('active-preset', d === 'untimed');
+      } else {
+        btn.classList.toggle('active-preset', Number(d) === settings.durationSec);
+      }
+    });
+    $('time-input-wrap').style.display = settings.isUntimed ? 'none' : 'inline';
+    $('rep-target-wrap').style.display = settings.isUntimed ? 'inline' : 'none';
+    $('pb-mode-subtitle').textContent = settings.isUntimed
+      ? `PB badges for Untimed (${settings.targetReps} reps)`
+      : `PB badges for ${settings.durationSec}s runs`;
+  }
+
+  function getPhasePbBadge(phaseId) {
+    if (settings.isUntimed) {
+      const key = `${phaseId}_r${settings.targetReps}`;
+      const entry = progress.bestUntimedByPhase[key];
+      return entry && Number.isFinite(entry.avgMs) ? `PB ${formatSec(entry.avgMs)}` : '';
+    }
+    const key = `${phaseId}_${settings.durationSec}`;
+    const entry = progress.bestByPhaseDuration[key];
+    return entry && Number.isFinite(entry.score) ? `PB ${entry.score}` : '';
+  }
+
+  function renderPhaseButtons() {
+    const mount = $('phases-mount');
+    mount.textContent = '';
+
+    const stages = [];
+    const byStage = new Map();
+    PHASES.forEach((p) => {
+      if (!byStage.has(p.stage)) {
+        byStage.set(p.stage, []);
+        stages.push(p.stage);
+      }
+      byStage.get(p.stage).push(p);
+    });
+
+    stages.forEach((stageName) => {
+      const group = document.createElement('div');
+      group.className = 'stage-group';
+
+      const label = document.createElement('div');
+      label.className = 'stage-label';
+      label.textContent = stageName;
+      group.appendChild(label);
+
+      const grid = document.createElement('div');
+      grid.className = 'stage-grid';
+
+      byStage.get(stageName).forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'phase-btn' + (settings.activePhase === p.id ? ' active-phase' : '');
+        btn.dataset.phaseId = String(p.id);
+        btn.addEventListener('click', () => setPhase(p.id));
+
+        const top = document.createElement('div');
+        top.className = 'phase-top';
+
+        const num = document.createElement('span');
+        num.className = 'phase-num';
+        num.textContent = `P${p.id}`;
+        top.appendChild(num);
+
+        const pbText = getPhasePbBadge(p.id);
+        if (pbText) {
+          const badge = document.createElement('span');
+          badge.className = 'phase-pb';
+          badge.textContent = pbText;
+          top.appendChild(badge);
+        }
+
+        const name = document.createElement('div');
+        name.className = 'phase-name';
+        name.textContent = p.name;
+
+        btn.appendChild(top);
+        btn.appendChild(name);
+        grid.appendChild(btn);
+      });
+
+      group.appendChild(grid);
+      mount.appendChild(group);
+    });
+  }
+
+  function clearPhaseHighlight() {
+    settings.activePhase = null;
+    readInputsIntoSettings();
+    renderPhaseButtons();
+  }
+
+  function setPhase(phaseId) {
+    const phase = PHASES.find((p) => p.id === phaseId);
+    if (!phase) return;
+
+    settings.activePhase = phase.id;
+    settings.carryMode = phase.carryMode;
+    OP_KEYS.forEach((op) => {
+      settings.ops[op].enabled = phase.ops.includes(op);
+      if (phase.ranges[op]) {
+        const [min1, max1, min2, max2] = phase.ranges[op];
+        settings.ops[op].min1 = min1;
+        settings.ops[op].max1 = max1;
+        settings.ops[op].min2 = min2;
+        settings.ops[op].max2 = max2;
+      }
+    });
+
+    applySettingsToInputs();
+    saveJson(STORAGE_KEYS.settings, settings);
+    renderPhaseButtons();
+  }
+
+  function renderWeakSpotsUI() {
+    const keys = Object.keys(weakSpots.items);
+    const count = keys.length;
+    $('btn-drill-weak').textContent = `Drill Weak Spots (${count})`;
+    $('btn-drill-weak').disabled = count === 0;
+    $('btn-result-drill-weak').textContent = `Drill Weak Spots (${count})`;
+    $('btn-result-drill-weak').disabled = count === 0;
+    $('weak-panel-count').textContent = String(count);
+
+    const list = $('weak-spots-list');
+    list.textContent = '';
+
+    if (count === 0) {
+      const empty = document.createElement('div');
+      empty.style.padding = '14px';
+      empty.style.color = '#666';
+      empty.style.fontSize = '0.92em';
+      empty.textContent = 'No weak spots saved yet. Solve problems during a run and any sticky facts slower than your threshold will appear here.';
+      list.appendChild(empty);
+      return;
     }
 
-    function hasBorrow(a, b) {
-        let tempA = a, tempB = b;
-        while (tempA > 0 || tempB > 0) {
-            if ((tempA % 10) < (tempB % 10)) return true;
-            tempA = Math.floor(tempA / 10);
-            tempB = Math.floor(tempB / 10);
+    keys
+      .map((k) => ({ key: k, item: weakSpots.items[k] }))
+      .sort((x, y) => (y.item.totalMs / y.item.hits) - (x.item.totalMs / x.item.hits))
+      .forEach(({ key, item }) => {
+        const row = document.createElement('div');
+        row.className = 'weak-row';
+
+        const fact = document.createElement('span');
+        fact.className = 'weak-fact';
+        fact.textContent = `${item.a} ${OP_META[item.op].symbol} ${item.b} = ${item.answer}`;
+
+        const meta = document.createElement('span');
+        meta.className = 'weak-meta';
+        const avgMs = item.totalMs / item.hits;
+        meta.textContent = `Avg ${formatSec(avgMs)} \u00B7 ${item.hits}\u00D7 \u00B7 streak ${item.cleanStreak}/${GRADUATE_STREAK}`;
+
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'weak-remove';
+        rm.textContent = '\u00D7';
+        rm.title = 'Remove fact';
+        rm.addEventListener('click', () => {
+          delete weakSpots.items[key];
+          saveJson(STORAGE_KEYS.weakSpots, weakSpots);
+          renderWeakSpotsUI();
+        });
+
+        row.appendChild(fact);
+        row.appendChild(meta);
+        row.appendChild(rm);
+        list.appendChild(row);
+      });
+  }
+
+  function renderAllTimeStatsUI() {
+    $('all-time-runs').textContent = `${progress.totalRuns} ${progress.totalRuns === 1 ? 'run' : 'runs'} completed`;
+    const grid = $('all-time-op-grid');
+    grid.textContent = '';
+
+    OP_KEYS.forEach((op) => {
+      const s = progress.opStats[op] || { count: 0, totalMs: 0 };
+      const card = document.createElement('div');
+      card.className = 'stats-mini-card';
+
+      const title = document.createElement('div');
+      title.style.fontWeight = '600';
+      title.textContent = OP_META[op].label;
+
+      const avg = document.createElement('div');
+      avg.style.fontSize = '1.15em';
+      avg.style.margin = '2px 0';
+      avg.textContent = s.count > 0 ? formatSec(s.totalMs / s.count) : '\u2014';
+
+      const cnt = document.createElement('div');
+      cnt.style.fontSize = '0.82em';
+      cnt.style.color = '#666';
+      cnt.textContent = `${s.count} solved`;
+
+      card.appendChild(title);
+      card.appendChild(avg);
+      card.appendChild(cnt);
+      grid.appendChild(card);
+    });
+  }
+
+  // --- Problem Generation ---
+  function generateProblem() {
+    if (runMode === 'weakSpots') {
+      const keys = Object.keys(weakSpots.items);
+      if (keys.length === 0) return null;
+
+      let pool = keys;
+      if (keys.length > 1 && lastProblemKey) {
+        pool = keys.filter((k) => k !== lastProblemKey);
+      }
+
+      // Weight slightly toward slower average facts
+      const weights = pool.map((k) => {
+        const it = weakSpots.items[k];
+        return Math.max(0.5, (it.totalMs / it.hits) / 1000);
+      });
+      const totalWeight = weights.reduce((a, b) => a + b, 0);
+      let r = Math.random() * totalWeight;
+      let pickedKey = pool[pool.length - 1];
+      for (let i = 0; i < pool.length; i++) {
+        r -= weights[i];
+        if (r <= 0) {
+          pickedKey = pool[i];
+          break;
         }
-        return false;
+      }
+      const it = weakSpots.items[pickedKey];
+      return {
+        key: pickedKey,
+        op: it.op,
+        topNum: it.a,
+        bottomNum: it.b,
+        answer: it.answer
+      };
     }
 
-    function getVal(id) {
-        return parseInt(document.getElementById(id).value, 10);
-    }
+    const enabledOps = OP_KEYS.filter((op) => settings.ops[op].enabled);
+    if (enabledOps.length === 0) return null;
 
-    function isChecked(id) {
-        return document.getElementById(id).checked;
-    }
+    const carryMode = settings.carryMode;
+    let op = '';
+    let topNum = 0;
+    let bottomNum = 0;
+    let answer = 0;
+    let key = '';
 
-    function generateProblem() {
-        const ops = [];
-        if (isChecked('op-add')) ops.push('add');
-        if (isChecked('op-sub')) ops.push('sub');
-        if (isChecked('op-mul')) ops.push('mul');
-        if (isChecked('op-div')) ops.push('div');
+    for (let repeatTry = 0; repeatTry < 10; repeatTry++) {
+      op = enabledOps[Math.floor(Math.random() * enabledOps.length)];
+      const cfg = settings.ops[op];
 
-        if (ops.length === 0) {
-            alert("Please select at least one operation!");
-            return null;
-        }
-
-        currentOp = ops[Math.floor(Math.random() * ops.length)];
-        const requireCarry = isChecked('setting-carry');
-        const isVertical = isChecked('setting-vertical');
-
-        let problem = { text: '', answer: 0 };
-        let topNum, bottomNum, opSymbol;
-
-        if (currentOp === 'add') {
-            opSymbol = '+';
-            let m1 = getVal('add-min1'), m2 = getVal('add-max1');
-            let m3 = getVal('add-min2'), m4 = getVal('add-max2');
-            let attempts = 0;
-            do {
-                topNum = rand(m1, m2);
-                bottomNum = rand(m3, m4);
-                attempts++;
-                if (attempts > 500) break;
-            } while (requireCarry ? !hasCarry(topNum, bottomNum) : hasCarry(topNum, bottomNum));
-            
-            problem.answer = topNum + bottomNum;
-        } 
-        else if (currentOp === 'sub') {
-            opSymbol = '-';
-            let m1 = getVal('sub-min1'), m2 = getVal('sub-max1');
-            let m3 = getVal('sub-min2'), m4 = getVal('sub-max2');
-            let attempts = 0;
-            do {
-                topNum = rand(m1, m2);
-                bottomNum = rand(m3, m4);
-                attempts++;
-                if (attempts > 500) {
-                    if (topNum < bottomNum) topNum = bottomNum; 
-                    break;
-                }
-            } while (topNum < bottomNum || (requireCarry ? !hasBorrow(topNum, bottomNum) : hasBorrow(topNum, bottomNum))); 
-            
-            problem.answer = topNum - bottomNum;
-        }
-        else if (currentOp === 'mul') {
-            opSymbol = '&times;';
-            topNum = rand(getVal('mul-min1'), getVal('mul-max1'));
-            bottomNum = rand(getVal('mul-min2'), getVal('mul-max2'));
-            problem.answer = topNum * bottomNum;
-        }
-        else if (currentOp === 'div') {
-            opSymbol = '&divide;';
-            let quotient = rand(getVal('div-min1'), getVal('div-max1'));
-            bottomNum = rand(getVal('div-min2'), getVal('div-max2'));
-            topNum = quotient * bottomNum; 
-            problem.answer = quotient;
-        }
-
-        const inputField = document.getElementById('answer-input');
-        const problemDisplay = document.getElementById('problem-display');
-
-        // Left-to-right alignment for both multiplication and division
-        if (currentOp === 'div' || currentOp === 'mul') {
-            inputField.classList.remove('vertical-right-align');
-            inputField.classList.add('horizontal-left-align');
-        } else {
-            inputField.classList.remove('horizontal-left-align');
-            if (isVertical) {
-                inputField.classList.add('vertical-right-align');
-            } else {
-                inputField.classList.remove('vertical-right-align');
+      if (op === 'add') {
+        let attempts = 0;
+        do {
+          topNum = randInt(cfg.min1, cfg.max1);
+          bottomNum = randInt(cfg.min2, cfg.max2);
+          attempts++;
+          if (attempts > 1000 || carryMode === 'any') break;
+        } while (carryMode === 'force' ? !hasCarry(topNum, bottomNum) : hasCarry(topNum, bottomNum));
+        answer = topNum + bottomNum;
+      } else if (op === 'sub') {
+        let attempts = 0;
+        do {
+          topNum = randInt(cfg.min1, cfg.max1);
+          bottomNum = randInt(cfg.min2, cfg.max2);
+          attempts++;
+          if (attempts > 1000) {
+            if (topNum < bottomNum) {
+              const tmp = topNum;
+              topNum = bottomNum;
+              bottomNum = tmp;
             }
+            break;
+          }
+          if (topNum < bottomNum) continue;
+          if (carryMode === 'any') break;
+        } while (carryMode === 'force' ? !hasBorrow(topNum, bottomNum) : hasBorrow(topNum, bottomNum));
+        if (topNum < bottomNum) {
+          const tmp = topNum;
+          topNum = bottomNum;
+          bottomNum = tmp;
         }
+        answer = topNum - bottomNum;
+      } else if (op === 'mul') {
+        topNum = randInt(cfg.min1, cfg.max1);
+        bottomNum = randInt(cfg.min2, cfg.max2);
+        answer = topNum * bottomNum;
+      } else if (op === 'div') {
+        const quotient = randInt(cfg.min1, cfg.max1);
+        bottomNum = Math.max(1, randInt(Math.max(1, cfg.min2), Math.max(1, cfg.max2)));
+        topNum = quotient * bottomNum;
+        answer = quotient;
+      }
 
-        if (isVertical) {
-            problemDisplay.classList.add('vertical-mode');
-            problem.text = `
-                <div class="vertical-math">
-                    <div>${topNum}</div>
-                    <div class="vertical-bottom-row">
-                        <span>${opSymbol}</span>
-                        <span>${bottomNum}</span>
-                    </div>
-                </div>
-            `;
+      key = `${op}:${topNum}:${bottomNum}`;
+      if (key !== lastProblemKey) break;
+    }
+
+    return { key, op, topNum, bottomNum, answer };
+  }
+
+  function renderProblem(prob) {
+    const display = $('problem-display');
+    const input = $('answer-input');
+    const meta = OP_META[prob.op];
+    const isVertical = settings.verticalMode;
+
+    display.textContent = '';
+
+    if (isVertical) {
+      display.classList.add('vertical-mode');
+      const wrap = document.createElement('div');
+      wrap.className = 'vertical-math';
+
+      const topRow = document.createElement('div');
+      topRow.textContent = String(prob.topNum);
+
+      const bottomRow = document.createElement('div');
+      bottomRow.className = 'vertical-bottom-row';
+
+      const symSpan = document.createElement('span');
+      symSpan.textContent = meta.symbol;
+      const numSpan = document.createElement('span');
+      numSpan.textContent = String(prob.bottomNum);
+
+      bottomRow.appendChild(symSpan);
+      bottomRow.appendChild(numSpan);
+      wrap.appendChild(topRow);
+      wrap.appendChild(bottomRow);
+      display.appendChild(wrap);
+    } else {
+      display.classList.remove('vertical-mode');
+      display.textContent = `${prob.topNum} ${meta.symbol} ${prob.bottomNum}`;
+    }
+
+    // Preserve R->L typing for add/sub and L->R typing for mul/div
+    if (!meta.rtl) {
+      input.classList.remove('vertical-right-align');
+      input.classList.add('horizontal-left-align');
+      $('typing-hint').textContent = 'Left-to-right entry (\u00D7 / \u00F7) \u00B7 Press P to pause';
+    } else {
+      input.classList.remove('horizontal-left-align');
+      if (isVertical) {
+        input.classList.add('vertical-right-align');
+      } else {
+        input.classList.remove('vertical-right-align');
+      }
+      $('typing-hint').textContent = 'Right-to-left entry (+ / \u2212) \u00B7 Press P to pause';
+    }
+
+    input.value = '';
+    setInputCaret();
+  }
+
+  function setInputCaret() {
+    const input = $('answer-input');
+    if (!currentProblem) return;
+    if (OP_META[currentProblem.op].rtl) {
+      input.setSelectionRange(0, 0);
+    } else {
+      const len = input.value.length;
+      input.setSelectionRange(len, len);
+    }
+  }
+
+  // --- Timer, Pause & Game Loop ---
+  function stopTimer() {
+    if (timerInterval !== null) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function tickTimer() {
+    if (isPaused || gameEnded || activeScreen !== 'game') return;
+    const now = getNowMs();
+    const delta = Math.max(0, now - lastTickMs);
+    lastTickMs = now;
+
+    if (isRunUntimed) {
+      elapsedRunMs += delta;
+      $('time-display').textContent = formatElapsed(elapsedRunMs);
+    } else {
+      runRemainingMs = Math.max(0, runRemainingMs - delta);
+      $('time-display').textContent = String(Math.ceil(runRemainingMs / 1000));
+      if (runRemainingMs <= 0) {
+        endGame('time_up');
+      }
+    }
+  }
+
+  function pauseGame(reasonText) {
+    if (activeScreen !== 'game' || isPaused || gameEnded) return;
+    const now = getNowMs();
+    const delta = Math.max(0, now - lastTickMs);
+
+    if (isRunUntimed) {
+      elapsedRunMs += delta;
+      $('time-display').textContent = formatElapsed(elapsedRunMs);
+    } else {
+      runRemainingMs = Math.max(0, runRemainingMs - delta);
+      $('time-display').textContent = String(Math.ceil(runRemainingMs / 1000));
+    }
+    problemActiveElapsedMs += Math.max(0, now - problemStartTime);
+    isPaused = true;
+    stopTimer();
+
+    $('pause-reason').textContent = reasonText || 'Paused';
+    $('pause-overlay').classList.add('visible');
+    $('problem-area').classList.add('hidden-paused');
+    $('answer-input').blur();
+  }
+
+  function resumeGame() {
+    if (activeScreen !== 'game' || !isPaused || gameEnded) return;
+    if (!isRunUntimed && runRemainingMs <= 0) {
+      endGame('time_up');
+      return;
+    }
+    isPaused = false;
+    const now = getNowMs();
+    lastTickMs = now;
+    problemStartTime = now;
+
+    $('pause-overlay').classList.remove('visible');
+    $('problem-area').classList.remove('hidden-paused');
+    $('answer-input').focus();
+    setInputCaret();
+    timerInterval = setInterval(tickTimer, 100);
+  }
+
+  function togglePause() {
+    if (isPaused) {
+      resumeGame();
+    } else {
+      pauseGame('Paused');
+    }
+  }
+
+  function initRunOpStats() {
+    runOpStats = {};
+    OP_KEYS.forEach((op) => {
+      runOpStats[op] = { count: 0, totalMs: 0, bestMs: Infinity, worstMs: 0 };
+    });
+  }
+
+  function startGame(mode) {
+    readInputsIntoSettings();
+
+    if (mode === 'weakSpots') {
+      if (Object.keys(weakSpots.items).length === 0) {
+        alert('No weak spots saved yet. Complete a regular run first.');
+        return;
+      }
+      runMode = 'weakSpots';
+      runPhaseId = null;
+    } else {
+      const hasOp = OP_KEYS.some((op) => settings.ops[op].enabled);
+      if (!hasOp) {
+        alert('Please select at least one operation.');
+        return;
+      }
+      runMode = 'normal';
+      runPhaseId = settings.activePhase;
+    }
+
+    lastRunMode = runMode;
+    isRunUntimed = settings.isUntimed;
+    runDurationMs = settings.durationSec * 1000;
+    runRemainingMs = runDurationMs;
+    runTargetReps = settings.targetReps;
+    elapsedRunMs = 0;
+
+    score = 0;
+    lastProblemKey = '';
+    isPaused = false;
+    gameEnded = false;
+    runWeakAdded = 0;
+    runWeakUpdated = 0;
+    runGraduated = [];
+    initRunOpStats();
+
+    $('pause-overlay').classList.remove('visible');
+    $('problem-area').classList.remove('hidden-paused');
+
+    if (runMode === 'weakSpots') {
+      $('game-mode-label').textContent = 'Weak Spots Drill';
+    } else if (runPhaseId) {
+      const p = PHASES.find((ph) => ph.id === runPhaseId);
+      $('game-mode-label').textContent = p ? `P${p.id}: ${p.name}` : `Phase ${runPhaseId}`;
+    } else {
+      $('game-mode-label').textContent = 'Custom Run';
+    }
+
+    $('score-display').textContent = isRunUntimed ? `0 / ${runTargetReps}` : '0';
+    $('time-label').textContent = isRunUntimed ? 'Elapsed' : 'Time';
+    $('time-display').textContent = isRunUntimed ? '0.0s' : String(settings.durationSec);
+
+    showScreen('game');
+    nextProblem();
+
+    const now = getNowMs();
+    lastTickMs = now;
+    problemStartTime = now;
+    problemActiveElapsedMs = 0;
+
+    stopTimer();
+    timerInterval = setInterval(tickTimer, 100);
+    $('answer-input').focus();
+  }
+
+  function nextProblem() {
+    const prob = generateProblem();
+    if (!prob) {
+      endGame(runMode === 'weakSpots' ? 'bank_cleared' : 'error');
+      return;
+    }
+    currentProblem = prob;
+    lastProblemKey = prob.key;
+    problemActiveElapsedMs = 0;
+    problemStartTime = getNowMs();
+    renderProblem(prob);
+  }
+
+  function recordSolvedProblem(prob, solveMs) {
+    // Run & cumulative op analytics
+    const rs = runOpStats[prob.op];
+    rs.count += 1;
+    rs.totalMs += solveMs;
+    if (solveMs < rs.bestMs) rs.bestMs = solveMs;
+    if (solveMs > rs.worstMs) rs.worstMs = solveMs;
+
+    const cs = progress.opStats[prob.op];
+    cs.count += 1;
+    cs.totalMs += solveMs;
+
+    // Weak Spots bank updates
+    const thresholdMs = settings.weakSpotThresholdSec * 1000;
+    if (runMode === 'weakSpots') {
+      const item = weakSpots.items[prob.key];
+      if (item) {
+        item.hits += 1;
+        item.totalMs += solveMs;
+        if (solveMs > item.maxMs) item.maxMs = solveMs;
+        item.lastSeen = Date.now();
+        if (thresholdMs > 0 && solveMs < thresholdMs) {
+          item.cleanStreak += 1;
+          if (item.cleanStreak >= GRADUATE_STREAK) {
+            runGraduated.push(`${item.a} ${OP_META[item.op].symbol} ${item.b}`);
+            delete weakSpots.items[prob.key];
+          }
         } else {
-            problemDisplay.classList.remove('vertical-mode');
-            problem.text = `${topNum} ${opSymbol} ${bottomNum}`;
+          item.cleanStreak = 0;
+        }
+        saveJson(STORAGE_KEYS.weakSpots, weakSpots);
+      }
+    } else if (thresholdMs > 0 && solveMs >= thresholdMs) {
+      if (weakSpots.items[prob.key]) {
+        const item = weakSpots.items[prob.key];
+        item.hits += 1;
+        item.totalMs += solveMs;
+        if (solveMs > item.maxMs) item.maxMs = solveMs;
+        item.cleanStreak = 0;
+        item.lastSeen = Date.now();
+        runWeakUpdated += 1;
+      } else {
+        weakSpots.items[prob.key] = {
+          op: prob.op,
+          a: prob.topNum,
+          b: prob.bottomNum,
+          answer: prob.answer,
+          hits: 1,
+          totalMs: solveMs,
+          maxMs: solveMs,
+          cleanStreak: 0,
+          lastSeen: Date.now()
+        };
+        runWeakAdded += 1;
+      }
+      saveJson(STORAGE_KEYS.weakSpots, weakSpots);
+    }
+  }
+
+  function endGame(reason) {
+    if (gameEnded) return;
+    if (!isPaused) {
+      const now = getNowMs();
+      const delta = Math.max(0, now - lastTickMs);
+      if (isRunUntimed) elapsedRunMs += delta;
+      else runRemainingMs = Math.max(0, runRemainingMs - delta);
+    }
+    gameEnded = true;
+    isPaused = false;
+    stopTimer();
+    $('pause-overlay').classList.remove('visible');
+    $('problem-area').classList.remove('hidden-paused');
+
+    const totalSolved = score;
+    const totalMs = isRunUntimed ? elapsedRunMs : Math.max(1, runDurationMs - runRemainingMs);
+    const avgMs = totalSolved > 0 ? totalMs / totalSolved : null;
+
+    // Update progress & PB
+    let isNewPb = false;
+    let prevPbText = '';
+    if (runMode === 'normal' && totalSolved > 0) {
+      progress.totalRuns += 1;
+      if (runPhaseId) {
+        if (isRunUntimed && totalSolved >= runTargetReps && avgMs !== null) {
+          const key = `${runPhaseId}_r${runTargetReps}`;
+          const existing = progress.bestUntimedByPhase[key];
+          if (existing) prevPbText = `Previous PB: ${formatSec(existing.avgMs)} / problem`;
+          if (!existing || avgMs < existing.avgMs) {
+            progress.bestUntimedByPhase[key] = { avgMs, elapsedMs: totalMs, date: new Date().toISOString() };
+            isNewPb = true;
+          }
+        } else if (!isRunUntimed) {
+          const key = `${runPhaseId}_${settings.durationSec}`;
+          const existing = progress.bestByPhaseDuration[key];
+          if (existing) prevPbText = `Previous PB: ${existing.score}`;
+          if (!existing || totalSolved > existing.score) {
+            progress.bestByPhaseDuration[key] = { score: totalSolved, avgMs, date: new Date().toISOString() };
+            isNewPb = true;
+          }
+        }
+      }
+
+      progress.history.push({
+        date: new Date().toISOString(),
+        phaseId: runPhaseId,
+        isUntimed: isRunUntimed,
+        durationSec: isRunUntimed ? null : settings.durationSec,
+        score: totalSolved,
+        elapsedMs: Math.round(totalMs)
+      });
+      if (progress.history.length > 100) {
+        progress.history = progress.history.slice(-100);
+      }
+      saveJson(STORAGE_KEYS.progress, progress);
+    }
+
+    // Render result screen
+    if (reason === 'bank_cleared') {
+      $('result-title').textContent = 'Weak Spots Cleared!';
+    } else if (reason === 'reps_done') {
+      $('result-title').textContent = 'Set Complete!';
+    } else {
+      $('result-title').textContent = "Time's Up!";
+    }
+
+    const pbWrap = $('pb-badge-wrap');
+    pbWrap.textContent = '';
+    if (isNewPb) {
+      const badge = document.createElement('span');
+      badge.className = 'pb-banner';
+      badge.textContent = 'New Personal Best!';
+      pbWrap.appendChild(badge);
+    }
+
+    $('result-mode-subtitle').textContent = $('game-mode-label').textContent;
+    if (isRunUntimed) {
+      $('final-score').textContent = formatElapsed(totalMs);
+      $('final-subline').textContent = `${totalSolved} solved` +
+        (avgMs !== null ? ` \u00B7 ${formatSec(avgMs)} / problem` : '') +
+        (prevPbText ? ` \u00B7 ${prevPbText}` : '');
+    } else {
+      $('final-score').textContent = String(totalSolved);
+      $('final-subline').textContent =
+        `${settings.durationSec}s run` +
+        (avgMs !== null ? ` \u00B7 ${formatSec(avgMs)} / problem` : '') +
+        (prevPbText ? ` \u00B7 ${prevPbText}` : '');
+    }
+
+    const tbody = $('result-op-tbody');
+    tbody.textContent = '';
+    OP_KEYS.forEach((op) => {
+      const rs = runOpStats[op];
+      const cs = progress.opStats[op];
+      if (rs.count === 0 && (!cs || cs.count === 0)) return;
+      const tr = document.createElement('tr');
+      const cells = [
+        OP_META[op].label,
+        String(rs.count),
+        rs.count > 0 ? formatSec(rs.totalMs / rs.count) : '\u2014',
+        rs.count > 0 ? formatSec(rs.bestMs) : '\u2014',
+        rs.count > 0 ? formatSec(rs.worstMs) : '\u2014',
+        cs && cs.count > 0 ? formatSec(cs.totalMs / cs.count) : '\u2014'
+      ];
+      cells.forEach((txt) => {
+        const td = document.createElement('td');
+        td.textContent = txt;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+
+    const summary = $('result-weak-summary');
+    summary.textContent = '';
+    if (runMode === 'weakSpots') {
+      summary.textContent = runGraduated.length > 0
+        ? `Graduated from Weak Spots (${runGraduated.length}): ${runGraduated.join(', ')}.`
+        : 'Keep hitting these facts below your threshold twice in a row to graduate them.';
+    } else if (runWeakAdded > 0 || runWeakUpdated > 0) {
+      summary.textContent = `Weak Spots saved: ${runWeakAdded} new, ${runWeakUpdated} updated (threshold: ${settings.weakSpotThresholdSec}s).`;
+    } else {
+      summary.textContent = settings.weakSpotThresholdSec > 0
+        ? `No new Weak Spots above ${settings.weakSpotThresholdSec}s this run.`
+        : 'Auto Weak Spot capture is currently off (threshold set to 0s).';
+    }
+
+    renderWeakSpotsUI();
+    renderAllTimeStatsUI();
+    renderPhaseButtons();
+    showScreen('result');
+  }
+
+  function quitToSettings() {
+    stopTimer();
+    isPaused = false;
+    gameEnded = true;
+    $('pause-overlay').classList.remove('visible');
+    $('problem-area').classList.remove('hidden-paused');
+    renderPhaseButtons();
+    renderWeakSpotsUI();
+    renderAllTimeStatsUI();
+    showScreen('settings');
+  }
+
+  function checkAnswer() {
+    if (!currentProblem || isPaused || gameEnded) return;
+    const raw = $('answer-input').value;
+    if (raw === '') return;
+    const val = parseInt(raw, 10);
+    if (val !== currentProblem.answer) return;
+
+    const now = getNowMs();
+    const solveMs = problemActiveElapsedMs + Math.max(0, now - problemStartTime);
+    recordSolvedProblem(currentProblem, solveMs);
+
+    score += 1;
+    $('score-display').textContent = isRunUntimed ? `${score} / ${runTargetReps}` : String(score);
+
+    if (isRunUntimed && score >= runTargetReps) {
+      endGame('reps_done');
+      return;
+    }
+    nextProblem();
+  }
+
+  // --- JSON Export / Import ---
+  function exportBackup() {
+    readInputsIntoSettings();
+    const payload = {
+      schema: 'zetamac_trainer_backup_v1',
+      exportedAt: new Date().toISOString(),
+      [STORAGE_KEYS.settings]: settings,
+      [STORAGE_KEYS.progress]: progress,
+      [STORAGE_KEYS.weakSpots]: weakSpots
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `zetamac-backup-${dateStamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    $('backup-status').textContent = `Exported backup (settings, progress & ${Object.keys(weakSpots.items).length} weak spots).`;
+  }
+
+  function importBackup(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        if (!parsed || typeof parsed !== 'object') {
+          throw new Error('Invalid JSON structure');
+        }
+        const imported = [];
+        if (parsed[STORAGE_KEYS.settings] && typeof parsed[STORAGE_KEYS.settings] === 'object') {
+          settings = normalizeSettings(parsed[STORAGE_KEYS.settings]);
+          saveJson(STORAGE_KEYS.settings, settings);
+          imported.push('settings');
+        }
+        if (parsed[STORAGE_KEYS.progress] && typeof parsed[STORAGE_KEYS.progress] === 'object') {
+          progress = normalizeProgress(parsed[STORAGE_KEYS.progress]);
+          saveJson(STORAGE_KEYS.progress, progress);
+          imported.push('progress');
+        }
+        if (parsed[STORAGE_KEYS.weakSpots] && typeof parsed[STORAGE_KEYS.weakSpots] === 'object') {
+          weakSpots = normalizeWeakSpots(parsed[STORAGE_KEYS.weakSpots]);
+          saveJson(STORAGE_KEYS.weakSpots, weakSpots);
+          imported.push('weak spots');
         }
 
-        return problem;
-    }
-
-    function startGame() {
-        if (!isChecked('op-add') && !isChecked('op-sub') && !isChecked('op-mul') && !isChecked('op-div')) {
-            alert("Please select at least one operation.");
-            return;
+        if (imported.length === 0) {
+          throw new Error('No recognized zetamac keys found in JSON');
         }
 
-        score = 0;
-        timeLeft = getVal('setting-time');
-        document.getElementById('score-display').innerText = score;
-        document.getElementById('time-display').innerText = timeLeft;
-        
-        showScreen('screen-game');
-        const input = document.getElementById('answer-input');
-        input.value = '';
-        input.focus();
+        applySettingsToInputs();
+        renderPhaseButtons();
+        renderWeakSpotsUI();
+        renderAllTimeStatsUI();
+        $('backup-status').textContent = `Imported: ${imported.join(', ')}.`;
+      } catch (err) {
+        alert('Could not import JSON backup: ' + (err && err.message ? err.message : 'Invalid file.'));
+      }
+    };
+    reader.readAsText(file);
+  }
 
-        nextProblem();
+  // --- Event Listeners ---
+  function bindEvents() {
+    // Ops checkboxes & numeric ranges
+    OP_KEYS.forEach((op) => {
+      $('op-' + op).addEventListener('change', clearPhaseHighlight);
+      ['min1', 'max1', 'min2', 'max2'].forEach((field) => {
+        $(op + '-' + field).addEventListener('change', clearPhaseHighlight);
+      });
+    });
 
-        if (timerInterval) clearInterval(timerInterval);
-        timerInterval = setInterval(() => {
-            timeLeft--;
-            document.getElementById('time-display').innerText = timeLeft;
-            if (timeLeft <= 0) {
-                endGame();
-            }
-        }, 1000);
-    }
+    $('setting-carry-mode').addEventListener('change', clearPhaseHighlight);
 
-    function nextProblem() {
-        const prob = generateProblem();
-        if (!prob) {
-            endGame();
-            return;
+    $('setting-vertical').addEventListener('change', () => {
+      readInputsIntoSettings();
+    });
+
+    $('setting-weak-threshold').addEventListener('change', () => {
+      readInputsIntoSettings();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-duration');
+        if (val === 'untimed') {
+          settings.isUntimed = true;
+        } else {
+          settings.isUntimed = false;
+          settings.durationSec = Number(val);
+          $('setting-time').value = settings.durationSec;
         }
-        currentAnswer = prob.answer;
-        document.getElementById('problem-display').innerHTML = prob.text;
-        document.getElementById('answer-input').value = '';
-        
-        const input = document.getElementById('answer-input');
-        input.setSelectionRange(0, 0);
-    }
+        saveJson(STORAGE_KEYS.settings, settings);
+        syncDurationPresets();
+        renderPhaseButtons();
+      });
+    });
 
-    function endGame() {
-        clearInterval(timerInterval);
-        document.getElementById('final-score').innerText = score;
-        showScreen('screen-result');
-    }
+    $('setting-time').addEventListener('change', () => {
+      settings.isUntimed = false;
+      readInputsIntoSettings();
+      syncDurationPresets();
+      renderPhaseButtons();
+    });
 
-    const answerInput = document.getElementById('answer-input');
-    
+    $('setting-target-reps').addEventListener('change', () => {
+      readInputsIntoSettings();
+      syncDurationPresets();
+      renderPhaseButtons();
+    });
+
+    // Main action buttons
+    $('btn-start').addEventListener('click', () => startGame('normal'));
+    $('btn-drill-weak').addEventListener('click', () => startGame('weakSpots'));
+    $('btn-toggle-weak-panel').addEventListener('click', () => {
+      $('weak-spots-panel').classList.toggle('open');
+    });
+    $('btn-clear-weak').addEventListener('click', () => {
+      if (Object.keys(weakSpots.items).length === 0) return;
+      if (!confirm('Clear all saved weak spots?')) return;
+      weakSpots = defaultWeakSpots();
+      saveJson(STORAGE_KEYS.weakSpots, weakSpots);
+      renderWeakSpotsUI();
+    });
+
+    // Export / Import / Reset
+    $('btn-export').addEventListener('click', exportBackup);
+    $('btn-import').addEventListener('click', () => $('import-file-input').click());
+    $('import-file-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) importBackup(file);
+      e.target.value = '';
+    });
+    $('btn-reset-progress').addEventListener('click', () => {
+      if (!confirm('Reset all PBs, run history, op stats, and Weak Spots? Your settings will be kept.')) return;
+      progress = defaultProgress();
+      weakSpots = defaultWeakSpots();
+      saveJson(STORAGE_KEYS.progress, progress);
+      saveJson(STORAGE_KEYS.weakSpots, weakSpots);
+      renderPhaseButtons();
+      renderWeakSpotsUI();
+      renderAllTimeStatsUI();
+      $('backup-status').textContent = 'Progress and weak spots cleared.';
+    });
+
+    // Game controls
+    $('btn-pause').addEventListener('click', togglePause);
+    $('btn-resume').addEventListener('click', resumeGame);
+    $('btn-quit').addEventListener('click', quitToSettings);
+    $('btn-pause-quit').addEventListener('click', quitToSettings);
+
+    // Result controls
+    $('btn-play-again').addEventListener('click', () => startGame(lastRunMode));
+    $('btn-result-drill-weak').addEventListener('click', () => startGame('weakSpots'));
+    $('btn-back-settings').addEventListener('click', quitToSettings);
+
+    // Input entry (R->L for add/sub, L->R for mul/div)
+    const answerInput = $('answer-input');
     answerInput.addEventListener('keydown', (e) => {
-        const isDigit = /^[0-9]$/.test(e.key);
-        
-        if (isDigit || e.key === 'Backspace' || e.key === 'Enter') {
-            e.preventDefault();
-        } else {
-            return; 
-        }
-
-        let val = answerInput.value;
-
-        if (currentOp === 'div' || currentOp === 'mul') {
-            // Left-to-Right typing behavior for Division and Multiplication
-            if (isDigit) {
-                val = val + e.key;
-            } else if (e.key === 'Backspace') {
-                val = val.slice(0, -1);
-            }
-            
-            answerInput.value = val;
-            answerInput.setSelectionRange(val.length, val.length);
-            
-        } else {
-            // Right-to-Left typing behavior for Addition and Subtraction
-            if (isDigit) {
-                val = e.key + val;
-            } else if (e.key === 'Backspace') {
-                val = val.slice(1);
-            }
-            
-            answerInput.value = val;
-            answerInput.setSelectionRange(0, 0);
-        }
-        
-        checkAnswer();
-    });
-
-    answerInput.addEventListener('click', (e) => {
-        if (currentOp === 'div' || currentOp === 'mul') {
-            let len = answerInput.value.length;
-            answerInput.setSelectionRange(len, len);
-        } else {
-            answerInput.setSelectionRange(0, 0);
-        }
-    });
-
-    answerInput.addEventListener('paste', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (isPaused || gameEnded || !currentProblem) {
         e.preventDefault();
+        return;
+      }
+
+      const isDigit = /^[0-9]$/.test(e.key);
+      if (isDigit || e.key === 'Backspace' || e.key === 'Enter') {
+        e.preventDefault();
+      } else {
+        // Block stray letters (including P, which is handled globally)
+        if (e.key.length === 1) e.preventDefault();
+        return;
+      }
+
+      let val = answerInput.value;
+      if (!OP_META[currentProblem.op].rtl) {
+        if (isDigit) val = val + e.key;
+        else if (e.key === 'Backspace') val = val.slice(0, -1);
+        answerInput.value = val;
+        answerInput.setSelectionRange(val.length, val.length);
+      } else {
+        if (isDigit) val = e.key + val;
+        else if (e.key === 'Backspace') val = val.slice(1);
+        answerInput.value = val;
+        answerInput.setSelectionRange(0, 0);
+      }
+
+      checkAnswer();
     });
 
-    function checkAnswer() {
-        const inputVal = parseInt(answerInput.value, 10);
-        if (inputVal === currentAnswer) {
-            score++;
-            document.getElementById('score-display').innerText = score;
-            nextProblem();
+    // Mobile/IME fallback sanitizer
+    answerInput.addEventListener('input', () => {
+      if (isPaused || gameEnded || !currentProblem) return;
+      const cleaned = answerInput.value.replace(/[^0-9]/g, '');
+      if (answerInput.value !== cleaned) answerInput.value = cleaned;
+      setInputCaret();
+      checkAnswer();
+    });
+
+    answerInput.addEventListener('click', setInputCaret);
+    answerInput.addEventListener('paste', (e) => e.preventDefault());
+
+    // Global keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (activeScreen === 'game') {
+        if (e.key === 'p' || e.key === 'P') {
+          e.preventDefault();
+          if (!e.repeat) togglePause();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          if (!e.repeat) quitToSettings();
         }
-    }
+      } else if (activeScreen === 'result') {
+        if (e.key === 'r' || e.key === 'R' || e.key === 'Enter') {
+          e.preventDefault();
+          startGame(lastRunMode);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          quitToSettings();
+        }
+      } else if (activeScreen === 'settings' && e.key === 'Enter') {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag !== 'BUTTON' && tag !== 'SELECT' && tag !== 'A') {
+          e.preventDefault();
+          startGame('normal');
+        }
+      }
+    });
+
+    // Auto-pause when switching browser tabs or minimizing
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && activeScreen === 'game' && !isPaused && !gameEnded) {
+        pauseGame('Paused (tab hidden)');
+      }
+    });
+  }
+
+  // --- Init ---
+  applySettingsToInputs();
+  renderPhaseButtons();
+  renderWeakSpotsUI();
+  renderAllTimeStatsUI();
+  bindEvents();
+})();
 </script>
 </body>
 </html>
